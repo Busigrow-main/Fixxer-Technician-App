@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { EmptyView, ErrorView, LoadingView, SectionHeader } from '@/components/ui';
+import { Card } from '@/components/ui/card';
+import { Screen } from '@/components/ui/screen';
+import { Fixxer } from '@/constants/theme';
+import { useAsync } from '@/hooks/use-async';
+import * as earningsApi from '@/lib/api/earnings';
+import type { EarningsPeriod } from '@/lib/api/earnings';
+import { formatDate, inr } from '@/lib/format';
+import type { Earning, EarningsSummary } from '@/lib/api/types';
+
+const PERIODS: EarningsPeriod[] = ['daily', 'weekly', 'monthly'];
+
+export default function EarningsScreen() {
+  const [period, setPeriod] = useState<EarningsPeriod>('weekly');
+
+  const state = useAsync<{ summary: EarningsSummary; history: Earning[] }>(async () => {
+    const [summary, history] = await Promise.all([
+      earningsApi.getEarnings(period),
+      earningsApi.getEarningsHistory(),
+    ]);
+    return { summary, history };
+  }, [period]);
+
+  return (
+    <Screen scroll refreshing={state.refreshing} onRefresh={state.refresh}>
+      <Text style={styles.title}>Earnings</Text>
+
+      <View style={styles.tabs}>
+        {PERIODS.map((p) => (
+          <Pressable
+            key={p}
+            onPress={() => setPeriod(p)}
+            style={[styles.tab, period === p && styles.tabActive]}>
+            <Text style={[styles.tabText, period === p && styles.tabTextActive]}>
+              {p.toUpperCase()}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {state.loading && !state.data ? (
+        <LoadingView />
+      ) : state.error && !state.data ? (
+        <ErrorView message={state.error} onRetry={state.reload} />
+      ) : (
+        <>
+          <Card style={styles.totalCard}>
+            <Text style={styles.totalLabel}>{period.toUpperCase()} TOTAL</Text>
+            <Text style={styles.totalValue}>{inr(state.data?.summary.total ?? 0)}</Text>
+            <Text style={styles.totalMeta}>
+              {state.data?.summary.transactions ?? 0} transactions
+            </Text>
+          </Card>
+
+          <SectionHeader title="Payout History" icon="clock.arrow.circlepath" iconFallback="🧾" />
+          {state.data && state.data.history.length > 0 ? (
+            state.data.history.map((e) => (
+              <Card key={e._id} style={styles.row}>
+                <View style={styles.rowLeft}>
+                  <Text style={styles.rowType}>{e.type.replace(/_/g, ' ')}</Text>
+                  <Text style={styles.rowMeta}>
+                    {formatDate(e.earnedAt)}
+                    {e.paymentMethod ? ` · ${e.paymentMethod}` : ''}
+                  </Text>
+                </View>
+                <Text style={styles.rowAmount}>{inr(e.amount)}</Text>
+              </Card>
+            ))
+          ) : (
+            <EmptyView
+              icon="indianrupeesign.circle"
+              iconFallback="₹"
+              title="No earnings yet"
+              message="Completed and paid jobs will show up here."
+            />
+          )}
+        </>
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
+  tabs: {
+    flexDirection: 'row',
+    backgroundColor: Fixxer.color.surfaceSunken,
+    borderRadius: Fixxer.radius.md,
+    padding: 4,
+    gap: 4,
+  },
+  tab: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 6 },
+  tabActive: { backgroundColor: Fixxer.color.surface },
+  tabText: { fontSize: 12, fontWeight: '800', color: Fixxer.color.textFaint, letterSpacing: 0.5 },
+  tabTextActive: { color: Fixxer.color.text },
+  totalCard: { backgroundColor: Fixxer.color.ink },
+  totalLabel: { color: '#c9c9cf', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  totalValue: { color: '#fff', fontSize: 38, fontWeight: '900', marginTop: 4 },
+  totalMeta: { color: '#c9c9cf', fontSize: 13, fontWeight: '600', marginTop: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  rowLeft: { flex: 1, gap: 2 },
+  rowType: { fontSize: 15, fontWeight: '800', color: Fixxer.color.text, textTransform: 'capitalize' },
+  rowMeta: { fontSize: 13, color: Fixxer.color.textFaint },
+  rowAmount: { fontSize: 16, fontWeight: '800', color: Fixxer.color.success },
+});

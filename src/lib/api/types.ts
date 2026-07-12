@@ -1,0 +1,221 @@
+/** Shared response types mirroring the fixxer-backend technician platform. */
+
+export type OnboardingStatus =
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'UNDER_REVIEW'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'COMPLETED';
+
+export type VerificationStatus =
+  | 'NOT_REQUESTED'
+  | 'REQUESTED'
+  | 'PENDING'
+  | 'VERIFIED'
+  | 'REJECTED';
+
+export type JobStatus =
+  | 'ASSIGNED'
+  | 'EN_ROUTE'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'PAYMENT_COLLECTED'
+  | 'CONFIRMED'
+  | 'CANCELLED'
+  | 'PENDING_ACCEPTANCE';
+
+export interface TechnicianSummary {
+  id: string;
+  name?: string;
+  phone: string;
+  onboardingStatus: OnboardingStatus;
+  verificationStatus: VerificationStatus;
+  profileCompleted: boolean;
+  joiningFeePaid: boolean;
+  idVerified: boolean;
+  isActive: boolean;
+}
+
+export interface AuthUser {
+  _id: string;
+  phone: string;
+  email?: string;
+  fullName?: string;
+  role: string;
+  createdAt?: string;
+  updatedAt?: string;
+  technician?: TechnicianSummary;
+}
+
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface VerifyOtpResponse extends AuthTokens {
+  isNew: boolean;
+  user: AuthUser;
+}
+
+export interface SendOtpResponse {
+  sent: boolean;
+  devOtp?: string;
+}
+
+export interface OnboardingProgress {
+  step: number;
+  completed: boolean;
+  joiningFeePaid: boolean;
+  profileCompleted: boolean;
+  idVerified: boolean;
+  verificationStatus: VerificationStatus;
+  onboardingStatus: OnboardingStatus;
+  percent?: number;
+}
+
+export interface BankDetails {
+  accountName?: string;
+  accountNumber?: string;
+  ifsc?: string;
+  bankName?: string;
+}
+
+export interface TechnicianProfile {
+  _id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  skills: string[];
+  serviceCategories: string[];
+  isActive: boolean;
+  availabilityStatus: 'AVAILABLE' | 'ON_JOB' | 'UNAVAILABLE';
+  averageRating: number;
+  totalCompletedJobs: number;
+  onboardingStep: number;
+  joiningFeePaid: boolean;
+  profileCompleted: boolean;
+  idVerified: boolean;
+  onboardingStatus: OnboardingStatus;
+  verificationStatus: VerificationStatus;
+  profilePhotoUrl?: string;
+  experienceYears: number;
+  pincode?: string;
+  address?: string;
+  city?: string;
+  bankDetails?: BankDetails;
+  upiId?: string;
+}
+
+export interface DashboardSummary {
+  todaysJobs: number;
+  earnings: number;
+  completedJobs: number;
+  pendingJobs: number;
+  rating: number;
+  completionRate: number;
+}
+
+export interface JobPopulatedRef {
+  _id?: string;
+  fullName?: string;
+  phone?: string;
+  name?: string;
+  icon?: string;
+  slug?: string;
+}
+
+/** A booking as returned by GET /v1/jobs (list). */
+export interface Job {
+  _id: string;
+  status: JobStatus;
+  assignmentStatus?: string;
+  description?: string;
+  scheduledDate?: string;
+  scheduledSlot?: string;
+  assignedAt?: string;
+  otpRequired?: boolean;
+  estimatedAmount?: number;
+  isAmc?: boolean;
+  amcPlan?: string;
+  userId?: JobPopulatedRef;
+  serviceId?: JobPopulatedRef;
+  addressData?: JobAddress;
+  invoiceData?: InvoiceData;
+  [key: string]: unknown;
+}
+
+export interface JobAddress {
+  text?: string;
+  zip?: string;
+  line1?: string;
+  city?: string;
+}
+
+export interface InvoiceData {
+  labourCharge?: number;
+  partsCharge?: number;
+  totalAmount?: number;
+}
+
+/** A booking as returned by GET /v1/jobs/:id (detail, formatted). */
+export interface JobDetail extends Job {
+  customer?: JobPopulatedRef;
+  address?: JobAddress;
+  problem?: string;
+  location?: { lat?: number; lng?: number; capturedAt?: string };
+  completionData?: {
+    labourCharge?: number;
+    partsCharge?: number;
+    remarks?: string;
+    images?: string[];
+  };
+  completionOtpVerified?: boolean;
+  customerSignatureUrl?: string;
+  paymentStatus?: string;
+  jobClosed?: boolean;
+}
+
+export interface Earning {
+  _id: string;
+  technicianId: string;
+  bookingId?: string;
+  amount: number;
+  type: 'LABOUR' | 'PARTS' | 'BONUS' | 'JOINING_FEE_REFUND';
+  paymentMethod?: string;
+  description?: string;
+  earnedAt: string;
+}
+
+export interface EarningsSummary {
+  period: 'daily' | 'weekly' | 'monthly';
+  total: number;
+  transactions: number;
+}
+
+export interface AppNotification {
+  _id: string;
+  technicianId: string;
+  type: string;
+  title: string;
+  body: string;
+  data?: Record<string, unknown>;
+  read: boolean;
+  readAt?: string;
+  createdAt: string;
+}
+
+export interface VerificationDocument {
+  _id: string;
+  technicianId: string;
+  documentType: 'AADHAAR' | 'PAN' | 'DRIVING_LICENSE';
+  fileUrl: string;
+  status: 'PENDING' | 'VERIFIED' | 'REJECTED';
+  rejectionReason?: string;
+  createdAt: string;
+}
+
+export interface VerificationStatusResponse {
+  status: VerificationStatus;
+  documents: VerificationDocument[];
+}

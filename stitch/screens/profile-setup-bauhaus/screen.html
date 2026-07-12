@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fixxer - Onboarding Profile Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e2ddd4",
+                      "primary-fixed": "#ffcc00",
+                      "primary": "#1a1a1a",
+                      "on-secondary-container": "#1a1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#1a1a1a",
+                      "error-container": "#ffdad6",
+                      "surface": "#f5f0e8",
+                      "primary-container": "#ffcc00",
+                      "on-tertiary-fixed-variant": "#1a1a1a",
+                      "surface-container": "#eee9e0",
+                      "primary-fixed-dim": "#e6b800",
+                      "on-surface-variant": "#4a4a4a",
+                      "tertiary": "#0055ff",
+                      "tertiary-container": "#d6e3ff",
+                      "surface-bright": "#faf7f2",
+                      "secondary": "#e63b2e",
+                      "on-background": "#1a1a1a",
+                      "inverse-surface": "#1a1a1a",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#f5f0e8",
+                      "inverse-on-surface": "#f5f0e8",
+                      "surface-tint": "#1a1a1a",
+                      "secondary-container": "#ffdad6",
+                      "on-primary-container": "#1a1a1a",
+                      "surface-container-high": "#e8e3da",
+                      "on-tertiary-container": "#1a1a1a",
+                      "outline-variant": "#d0cbc3",
+                      "on-primary-fixed": "#1a1a1a",
+                      "secondary-fixed-dim": "#ffb3ab",
+                      "secondary-fixed": "#ffdad6",
+                      "on-tertiary-fixed": "#1a1a1a",
+                      "tertiary-fixed-dim": "#a8c6ff",
+                      "surface-variant": "#e8e3da",
+                      "surface-container-low": "#f2ede5",
+                      "on-secondary-fixed": "#1a1a1a",
+                      "background": "#f5f0e8",
+                      "surface-dim": "#d6d1c9",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#1a1a1a",
+                      "tertiary-fixed": "#d6e3ff",
+                      "on-surface": "#1a1a1a",
+                      "on-secondary": "#1a1a1a",
+                      "outline": "#1a1a1a",
+                      "error": "#cc0000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0", // Overridden for Bauhaus Brutalist style
+                      "lg": "0",
+                      "xl": "0",
+                      "full": "9999px" // Keep for circular avatar
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk", "sans-serif"],
+                      "display": ["Space Grotesk", "sans-serif"],
+                      "body": ["Inter", "sans-serif"],
+                      "label": ["Space Grotesk", "sans-serif"]
+              },
+              "boxShadow": {
+                  'brutal': '4px 4px 0px 0px rgba(26,26,26,1)',
+                  'brutal-hover': '2px 2px 0px 0px rgba(26,26,26,1)',
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f5f0e8;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Checkbox Style for Bauhaus */
+        .brutal-checkbox:checked {
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+        .brutal-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background-color: #ffcc00;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar (Transactional context, but keeping header for brand presence, suppressing nav icons) -->
+<header class="bg-surface sticky top-0 z-50 w-full border-b-[3px] border-outline">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="font-display text-2xl font-bold tracking-tighter text-primary">
+                FIXXER
+            </div>
+<!-- Progress Indicator -->
+<div class="font-label text-sm font-bold uppercase tracking-widest text-on-surface-variant">
+                Step 2 of 3
+            </div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-3xl mx-auto px-6 py-12 md:py-20 flex flex-col gap-12">
+<!-- Header Section -->
+<div class="flex flex-col gap-4">
+<h1 class="font-headline text-5xl md:text-7xl font-bold uppercase leading-none tracking-tight">
+                Setup Your<br/>Profile
+            </h1>
+<p class="font-body text-lg text-on-surface-variant max-w-xl border-l-[3px] border-primary pl-4">
+                Define your expertise and verify your identity to start receiving high-paying repair jobs in your area.
+            </p>
+</div>
+<form class="flex flex-col gap-12">
+<!-- Avatar Upload Section -->
+<section class="flex flex-col md:flex-row items-start md:items-center gap-8 p-8 border-[3px] border-primary bg-surface-container shadow-brutal relative">
+<div class="absolute top-0 right-0 bg-primary-fixed text-primary px-3 py-1 font-label text-xs uppercase font-bold border-l-[3px] border-b-[3px] border-primary">
+                    Required
+                </div>
+<div class="relative group cursor-pointer">
+<!-- Placeholder Avatar -->
+<div class="w-32 h-32 rounded-full border-[3px] border-primary overflow-hidden bg-surface-container-lowest flex items-center justify-center relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A close-up, high-quality portrait of a professional tradesperson. The person is looking directly at the camera with a confident, friendly expression. The background is a stark, solid off-white, fitting a modern brutalist aesthetic. Lighting is bright, high-contrast, and studio-quality. The image feels raw and authentic, perfect for a profile avatar in a bauhaus-inspired UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFQNQuyFSGIu7ij_6h-a_IMlAx0_anS8fSwVN7jmqr2pu3dpPfEQT9dzZ3uXyLXFPWdv-SAPxLsAfoQB1ksULDyUAu0McaldRRUo8crUDHHvQYkV_Vpq1oA1whqxbOJd5OMjvBJFQtUhWaAyrzpaawbmcAaWSRDwgFrXqqB4LoD6ncO5bxSdqrOOeLiRWrwKiafPjp2umqSDVUHe-5pJmxyHBipe2we9gQL_yT_dCvbA0MCsO-Rqw2"/>
+<!-- Overlay overlay on hover -->
+<div class="absolute inset-0 bg-primary/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-on-primary text-3xl mb-1">upload</span>
+<span class="text-on-primary font-label text-xs font-bold uppercase">Upload</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<h2 class="font-headline text-2xl font-bold uppercase">Profile Photo</h2>
+<p class="font-body text-sm text-on-surface-variant">Upload a clear, professional photo of yourself. This builds trust with clients before you arrive at the job site.</p>
+<button class="mt-2 self-start font-label font-bold uppercase text-tertiary border-b-2 border-tertiary pb-1 hover:text-primary hover:border-primary transition-colors" type="button">
+                        Choose File
+                    </button>
+</div>
+</section>
+<!-- Skills Selection Section -->
+<section class="flex flex-col gap-6">
+<h2 class="font-headline text-3xl font-bold uppercase border-b-[3px] border-primary pb-2">Select Your Trade</h2>
+<p class="font-body text-on-surface-variant">Choose the appliances you are certified and experienced in repairing.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Skill 1 -->
+<label class="cursor-pointer relative">
+<input checked="" class="peer sr-only" name="skills" type="checkbox" value="ac_repair"/>
+<div class="border-[3px] border-primary p-6 bg-surface peer-checked:bg-primary-container peer-checked:shadow-brutal transition-all flex flex-col gap-4 h-full">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+<div class="w-6 h-6 border-[2px] border-primary flex items-center justify-center bg-surface peer-checked:bg-primary">
+<span class="material-symbols-outlined text-primary-container text-sm opacity-0 peer-checked:opacity-100 block">check</span>
+</div>
+</div>
+<span class="font-headline text-xl font-bold uppercase mt-auto">AC Repair</span>
+</div>
+</label>
+<!-- Skill 2 -->
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="skills" type="checkbox" value="washing_machine"/>
+<div class="border-[3px] border-primary p-6 bg-surface peer-checked:bg-primary-container peer-checked:shadow-brutal transition-all flex flex-col gap-4 h-full hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">local_laundry_service</span>
+<div class="w-6 h-6 border-[2px] border-primary flex items-center justify-center bg-surface">
+</div>
+</div>
+<span class="font-headline text-xl font-bold uppercase mt-auto">Washing<br/>Machine</span>
+</div>
+</label>
+<!-- Skill 3 -->
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="skills" type="checkbox" value="fridge"/>
+<div class="border-[3px] border-primary p-6 bg-surface peer-checked:bg-primary-container peer-checked:shadow-brutal transition-all flex flex-col gap-4 h-full hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">kitchen</span>
+<div class="w-6 h-6 border-[2px] border-primary flex items-center justify-center bg-surface">
+</div>
+</div>
+<span class="font-headline text-xl font-bold uppercase mt-auto">Refrigerator</span>
+</div>
+</label>
+</div>
+</section>
+<!-- ID Verification Status Card -->
+<section class="border-[3px] border-primary p-0 bg-tertiary-container shadow-brutal flex flex-col sm:flex-row overflow-hidden relative">
+<div class="bg-primary text-on-primary p-6 sm:w-1/3 flex flex-col items-center justify-center gap-2">
+<span class="material-symbols-outlined text-6xl text-primary-fixed" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-headline text-xl font-bold uppercase text-center text-primary-fixed">Verified<br/>Expert</span>
+</div>
+<div class="p-6 sm:w-2/3 flex flex-col justify-center gap-3">
+<h3 class="font-headline text-2xl font-bold uppercase text-primary">Identity Confirmed</h3>
+<p class="font-body text-on-surface-variant">Your background check and certifications have been successfully validated by our system.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="w-3 h-3 bg-[#00c853] border-2 border-primary rounded-full"></span>
+<span class="font-label text-sm font-bold uppercase tracking-wider text-primary">Status: Active</span>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<div class="pt-8 flex flex-col sm:flex-row gap-4 items-center justify-between border-t-[3px] border-outline">
+<button class="font-label font-bold uppercase text-primary hover:text-secondary transition-colors order-2 sm:order-1" type="button">
+                    Save for Later
+                </button>
+<button class="w-full sm:w-auto bg-primary text-primary-fixed border-[3px] border-primary px-8 py-4 font-headline text-xl font-bold uppercase shadow-brutal hover:bg-primary-fixed hover:text-primary hover:shadow-brutal-hover active:translate-y-1 active:translate-x-1 active:shadow-none transition-all order-1 sm:order-2" type="submit">
+                    Complete Setup
+                </button>
+</div>
+</form>
+</main>
+<script>
+        // Simple script to handle checkbox styling state changes if needed for complex interactions
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const iconContainer = e.target.nextElementSibling.querySelector('.w-6.h-6');
+                if(e.target.checked) {
+                    iconContainer.innerHTML = '<span class="material-symbols-outlined text-primary-container text-sm block">check</span>';
+                    iconContainer.classList.add('bg-primary');
+                } else {
+                    iconContainer.innerHTML = '';
+                    iconContainer.classList.remove('bg-primary');
+                }
+            });
+        });
+    </script>
+</body></html>

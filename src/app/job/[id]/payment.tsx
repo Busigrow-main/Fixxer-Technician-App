@@ -1,0 +1,138 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+
+import { Button, ErrorView, Icon, LoadingView, SectionHeader } from '@/components/ui';
+import { Card } from '@/components/ui/card';
+import { Screen } from '@/components/ui/screen';
+import { Fixxer } from '@/constants/theme';
+import { useAsync } from '@/hooks/use-async';
+import { ApiError } from '@/lib/api/client';
+import * as jobsApi from '@/lib/api/jobs';
+import { inr } from '@/lib/format';
+import type { JobDetail } from '@/lib/api/types';
+import type { SymbolViewProps } from 'expo-symbols';
+
+type Method = 'CASH' | 'UPI' | 'CARD';
+const METHODS: { value: Method; label: string; icon: SymbolViewProps['name']; emoji: string }[] = [
+  { value: 'CASH', label: 'Cash', icon: 'indianrupeesign', emoji: '💵' },
+  { value: 'UPI', label: 'UPI', icon: 'qrcode', emoji: '📱' },
+  { value: 'CARD', label: 'Card', icon: 'creditcard.fill', emoji: '💳' },
+];
+
+export default function PaymentScreen() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const state = useAsync<JobDetail>(() => jobsApi.getJob(id), [id]);
+
+  const [method, setMethod] = useState<Method>('CASH');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const job = state.data;
+  const invoice = job?.invoiceData;
+  const labour = invoice?.labourCharge ?? 0;
+  const parts = invoice?.partsCharge ?? 0;
+  const total = invoice?.totalAmount ?? labour + parts;
+
+  async function confirm() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await jobsApi.collectPayment(id, method);
+      try {
+        await jobsApi.closeJob(id);
+      } catch {
+        // Close may require signature/OTP; payment itself succeeded.
+      }
+      router.replace('/(tabs)/schedule' as Href);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Payment failed. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (state.loading && !job) return <Screen><LoadingView /></Screen>;
+  if (state.error && !job)
+    return (
+      <Screen>
+        <ErrorView message={state.error} onRetry={state.reload} />
+      </Screen>
+    );
+
+  return (
+    <Screen
+      scroll
+      footer={<Button label={`Confirm & Collect ${inr(total)}`} onPress={confirm} loading={busy} />}>
+      <Text style={styles.title}>Sign-off & Payment</Text>
+
+      <SectionHeader title="Service Summary" icon="doc.text.fill" iconFallback="🧾" />
+      <Card style={styles.summary}>
+        <Row label="Labour" value={inr(labour)} />
+        <Row label="Parts & Materials" value={inr(parts)} />
+        <View style={styles.divider} />
+        <Row label="Total Due" value={inr(total)} strong />
+      </Card>
+
+      <SectionHeader title="Payment Method" icon="creditcard.fill" iconFallback="💳" />
+      <View style={styles.methods}>
+        {METHODS.map((m) => {
+          const active = method === m.value;
+          return (
+            <Pressable
+              key={m.value}
+              onPress={() => setMethod(m.value)}
+              style={[styles.method, active && styles.methodActive]}>
+              <Icon
+                name={m.icon}
+                size={22}
+                color={active ? Fixxer.color.brand : Fixxer.color.textMuted}
+                fallback={m.emoji}
+              />
+              <Text style={[styles.methodLabel, active && styles.methodLabelActive]}>{m.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+    </Screen>
+  );
+}
+
+function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <View style={styles.row}>
+      <Text style={[styles.rowLabel, strong && styles.rowStrong]}>{label}</Text>
+      <Text style={[styles.rowValue, strong && styles.rowStrongValue]}>{value}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
+  summary: { gap: 4 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6 },
+  rowLabel: { fontSize: 15, color: Fixxer.color.textMuted },
+  rowValue: { fontSize: 15, fontWeight: '700', color: Fixxer.color.text },
+  rowStrong: { fontSize: 17, fontWeight: '800', color: Fixxer.color.text },
+  rowStrongValue: { fontSize: 20, fontWeight: '900', color: Fixxer.color.brand },
+  divider: { height: 1, backgroundColor: Fixxer.color.border, marginVertical: 6 },
+  methods: { flexDirection: 'row', gap: 10 },
+  method: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 18,
+    borderRadius: Fixxer.radius.md,
+    borderWidth: 1.5,
+    borderColor: Fixxer.color.border,
+    backgroundColor: Fixxer.color.surface,
+  },
+  methodActive: { borderColor: Fixxer.color.brand, borderWidth: 2, backgroundColor: Fixxer.color.brandTint },
+  methodLabel: { fontSize: 14, fontWeight: '700', color: Fixxer.color.textMuted },
+  methodLabelActive: { color: Fixxer.color.brand },
+  error: { color: Fixxer.color.danger, fontWeight: '600' },
+});

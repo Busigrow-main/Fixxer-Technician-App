@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#ffb3ac",
+                      "primary": "#af101a",
+                      "surface-container-highest": "#e3e2e2",
+                      "on-surface-variant": "#5b403d",
+                      "on-background": "#1b1c1c",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "outline-variant": "#e4beba",
+                      "on-secondary-fixed-variant": "#474746",
+                      "secondary-fixed": "#e5e2e1",
+                      "tertiary": "#565858",
+                      "background": "#fbf9f9",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#8f6f6c",
+                      "surface-container-low": "#f5f3f3",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dbdad9",
+                      "secondary-container": "#e2dfde",
+                      "on-primary-fixed": "#410003",
+                      "inverse-surface": "#303031",
+                      "inverse-on-surface": "#f2f0f0",
+                      "tertiary-container": "#6e7070",
+                      "on-primary-container": "#fff2f0",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#ffb3ac",
+                      "primary-container": "#d32f2f",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-variant": "#e3e2e2",
+                      "surface-tint": "#ba1a20",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "secondary": "#5f5e5e",
+                      "surface": "#fbf9f9",
+                      "on-secondary-container": "#636262",
+                      "on-primary-fixed-variant": "#930010",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e9e8e7",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#ffdad6",
+                      "surface-bright": "#fbf9f9",
+                      "on-tertiary-container": "#f4f4f4",
+                      "on-surface": "#1b1c1c",
+                      "surface-container": "#efeded",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c6c6c7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1200px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "20px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "display-lg": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen font-body-md">
+<!-- Top Navigation for Context, replacing general TopAppBar since this is a sub-page/Task -->
+<header class="w-full top-0 sticky bg-surface/95 backdrop-blur-md z-50 shadow-sm border-b border-surface-container-high hidden md:block">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<button class="flex items-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined mr-2">arrow_back</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Back to Dashboard</span>
+</button>
+<div class="font-headline-md text-headline-md tracking-tighter text-on-surface">Job #892-A</div>
+<div class="w-24"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<!-- Mobile Header -->
+<header class="w-full top-0 sticky bg-surface z-50 border-b border-surface-container-high md:hidden flex items-center justify-between px-margin-mobile py-4">
+<button class="text-on-surface-variant p-2 -ml-2" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md tracking-tight">Job Details</span>
+<div class="w-10"></div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-16 space-y-8 md:space-y-12">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-surface-container-high pb-8">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-none font-label-caps text-label-caps uppercase tracking-wider">AMC Covered</span>
+<span class="text-on-surface-variant font-body-md">Scheduled for Today, 2:00 PM</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg tracking-tight">Sub-Zero Refrigerator Service</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Compressor diagnostic and potential replacement. Client reported unusually loud operation and temperature fluctuations.</p>
+</div>
+<button class="w-full md:w-auto bg-on-background text-on-primary hover:bg-primary transition-colors duration-200 px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest shadow-lg active:scale-95">
+                Start Job
+            </button>
+</div>
+<!-- Two Column Layout for Desktop -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Left Column: Details -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Customer Info -->
+<section class="bg-surface-container-lowest p-6 md:p-8 rounded-none border border-surface-container-high shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<h2 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">person</span>
+                        Client Details
+                    </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Name</p>
+<p class="font-body-lg text-body-lg">Eleanor Vance</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Contact</p>
+<p class="font-body-lg text-body-lg text-primary cursor-pointer hover:underline">+1 (555) 284-9382</p>
+</div>
+<div class="sm:col-span-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Property Address</p>
+<p class="font-body-lg text-body-lg">1400 Monolith Drive, Suite 8A<br/>Metropolis, NY 10021</p>
+</div>
+</div>
+</section>
+<!-- Appliance Details -->
+<section class="bg-surface-container-lowest p-6 md:p-8 rounded-none border border-surface-container-high shadow-sm">
+<h2 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">kitchen</span>
+                        Equipment Profile
+                    </h2>
+<div class="space-y-6">
+<div class="flex justify-between items-center py-4 border-b border-surface-container-high">
+<span class="text-on-surface-variant font-body-md">Brand / Model</span>
+<span class="font-body-lg text-body-lg text-right">Sub-Zero / PRO 48</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-surface-container-high">
+<span class="text-on-surface-variant font-body-md">Serial Number</span>
+<span class="font-body-lg text-body-lg text-right font-mono text-sm">SZ-4892-XTQ</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-surface-container-high">
+<span class="text-on-surface-variant font-body-md">Installation Date</span>
+<span class="font-body-lg text-body-lg text-right">Oct 12, 2021</span>
+</div>
+<div class="flex justify-between items-center py-4">
+<span class="text-on-surface-variant font-body-md">Warranty Status</span>
+<span class="font-body-lg text-body-lg text-right text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Active (Comprehensive)
+                            </span>
+</div>
+</div>
+</section>
+<!-- Notes Section -->
+<section class="bg-surface-container-low p-6 md:p-8 rounded-none border border-surface-container-high">
+<h2 class="font-headline-md text-headline-md mb-4 text-on-surface">Service Notes</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Customer requested service between 2PM and 4PM. Service elevator access requires ID verification at the front desk. Use loading dock B for parking.
+                    </p>
+</section>
+</div>
+<!-- Right Column: Map & Context -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Map Container -->
+<div class="bg-surface-container-lowest border border-surface-container-high shadow-sm h-80 relative overflow-hidden group">
+<!-- Placeholder map, styling it minimally to fit the brand -->
+<div class="w-full h-full bg-surface-container-highest flex items-center justify-center grayscale opacity-80 mix-blend-multiply" data-alt="A high-end, minimalist architectural map view of a metropolitan area, styled in light grayscale with crisp white lines representing streets, and a subtle but precise red pin marking a location. The aesthetic is clean, sophisticated, and reminiscent of luxury real estate or private banking interfaces." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQKCIJF3YRsbqZjMpCON2QD8zc3m_geAEBs7OHNwVjc3xyQZNoHUD0_WYOfWJrw922iZ91_Q1A8nlFXcKpJipx0XE4qi4-HURxeKpOJeiPAnWGihpUvZhMEMedtVwLPQ6MRewJiHYjjqb5t__xCZ-AKINNB33qsNqHwsoSkvzLluMjQaHf7mGaf8KX8nnD561C4JbJ4m2k6bJ4jbE0_dy27npp50Iyk6gfV263dUgPhvCDISjuOY9M'); background-size: cover; background-position: center;">
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-surface p-4 border border-surface-container-high shadow-lg flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Est. Travel Time</p>
+<p class="font-headline-md text-headline-md">18 mins</p>
+</div>
+<button class="w-12 h-12 flex items-center justify-center bg-on-background text-on-primary hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div>
+<!-- Previous Service History -->
+<section class="bg-surface-container-lowest p-6 md:p-8 rounded-none border border-surface-container-high shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md">Service History</h2>
+<button class="text-primary hover:text-on-background font-label-caps text-label-caps uppercase transition-colors">View All</button>
+</div>
+<div class="space-y-4">
+<!-- History Item -->
+<div class="flex gap-4 p-4 border border-surface-container-high bg-surface-bright">
+<div class="w-10 h-10 bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">water_drop</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Water Filter Replacement</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Mar 15, 2023 • Tech: M. Davis</p>
+</div>
+</div>
+<!-- History Item -->
+<div class="flex gap-4 p-4 border border-surface-container-high bg-surface-bright">
+<div class="w-10 h-10 bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">build</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Routine Maintenance (AMC)</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Oct 10, 2022 • Tech: A. Smith</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
