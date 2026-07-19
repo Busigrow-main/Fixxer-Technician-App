@@ -8,9 +8,19 @@ export function listJobs(filter?: JobFilter) {
   return api.get<Job[]>('/v1/jobs', { query: { filter } });
 }
 
+/** GET /v1/jobs/available — open marketplace jobs for this tech. */
+export function listAvailableJobs() {
+  return api.get<Job[]>('/v1/jobs/available');
+}
+
 /** GET /v1/jobs/:id — formatted job detail. */
 export function getJob(jobId: string) {
   return api.get<JobDetail>(`/v1/jobs/${jobId}`);
+}
+
+/** POST /v1/jobs/:id/claim — first-wins pickup of an OPEN job. */
+export function claimJob(jobId: string) {
+  return api.post<JobDetail>(`/v1/jobs/${jobId}/claim`);
 }
 
 /** POST /v1/jobs/:id/accept */

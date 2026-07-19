@@ -7,7 +7,7 @@ export default function OnboardingLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: Fixxer.bauhaus.paper },
+        contentStyle: { backgroundColor: Fixxer.color.background },
       }}>
       <Stack.Screen name="profile-setup" />
       <Stack.Screen name="permissions" />

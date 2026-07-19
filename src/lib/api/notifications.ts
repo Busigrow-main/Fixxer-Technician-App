@@ -10,3 +10,8 @@ export function listNotifications() {
 export function markRead(notificationIds?: string[]) {
   return api.post<{ success: boolean }>('/v1/notifications/read', { notificationIds });
 }
+
+/** POST /v1/notifications/register-token — Expo push token. */
+export function registerPushToken(token: string) {
+  return api.post<{ expoPushToken?: string }>('/v1/notifications/register-token', { token });
+}

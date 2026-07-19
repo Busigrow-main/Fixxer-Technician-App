@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { EmptyView, ErrorView, LoadingView, SectionHeader } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import * as earningsApi from '@/lib/api/earnings';
 import type { EarningsPeriod } from '@/lib/api/earnings';
@@ -84,7 +84,11 @@ export default function EarningsScreen() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 28,
+    color: Fixxer.color.text,
+  },
   tabs: {
     flexDirection: 'row',
     backgroundColor: Fixxer.color.surfaceSunken,
@@ -92,17 +96,52 @@ const styles = StyleSheet.create({
     padding: 4,
     gap: 4,
   },
-  tab: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 6 },
+  tab: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: Fixxer.radius.sm },
   tabActive: { backgroundColor: Fixxer.color.surface },
-  tabText: { fontSize: 12, fontWeight: '800', color: Fixxer.color.textFaint, letterSpacing: 0.5 },
+  tabText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 11,
+    color: Fixxer.color.textFaint,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
   tabTextActive: { color: Fixxer.color.text },
-  totalCard: { backgroundColor: Fixxer.color.ink },
-  totalLabel: { color: '#c9c9cf', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  totalValue: { color: '#fff', fontSize: 38, fontWeight: '900', marginTop: 4 },
-  totalMeta: { color: '#c9c9cf', fontSize: 13, fontWeight: '600', marginTop: 4 },
+  totalCard: { backgroundColor: Fixxer.color.ink, borderRadius: Fixxer.radius.xl },
+  totalLabel: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: '#c9c9cf',
+    fontSize: 11,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  totalValue: {
+    fontFamily: FixxerFonts.headline.bold,
+    color: '#fff',
+    fontSize: 38,
+    marginTop: 4,
+  },
+  totalMeta: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: '#c9c9cf',
+    fontSize: 13,
+    marginTop: 4,
+  },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   rowLeft: { flex: 1, gap: 2 },
-  rowType: { fontSize: 15, fontWeight: '800', color: Fixxer.color.text, textTransform: 'capitalize' },
-  rowMeta: { fontSize: 13, color: Fixxer.color.textFaint },
-  rowAmount: { fontSize: 16, fontWeight: '800', color: Fixxer.color.success },
+  rowType: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 15,
+    color: Fixxer.color.text,
+    textTransform: 'capitalize',
+  },
+  rowMeta: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 13,
+    color: Fixxer.color.textFaint,
+  },
+  rowAmount: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 16,
+    color: Fixxer.color.success,
+  },
 });

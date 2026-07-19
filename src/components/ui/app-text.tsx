@@ -1,6 +1,6 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 
 type Variant =
   | 'display'
@@ -9,7 +9,8 @@ type Variant =
   | 'body'
   | 'bodyMuted'
   | 'label'
-  | 'caption';
+  | 'caption'
+  | 'accent';
 
 interface AppTextProps extends TextProps {
   variant?: Variant;
@@ -21,18 +22,57 @@ export function AppText({ variant = 'body', color, style, ...rest }: AppTextProp
 }
 
 const styles = StyleSheet.create({
-  display: { fontSize: 28, lineHeight: 34, fontWeight: '800', color: Fixxer.color.text },
-  headline: { fontSize: 24, lineHeight: 32, fontWeight: '700', color: Fixxer.color.text },
-  title: { fontSize: 20, lineHeight: 28, fontWeight: '700', color: Fixxer.color.text },
-  body: { fontSize: 16, lineHeight: 24, fontWeight: '400', color: Fixxer.color.text },
-  bodyMuted: { fontSize: 16, lineHeight: 24, fontWeight: '400', color: Fixxer.color.textMuted },
+  display: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: Fixxer.font.display,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    color: Fixxer.color.text,
+  },
+  headline: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: Fixxer.font.headlineLg,
+    lineHeight: 30,
+    letterSpacing: -0.3,
+    color: Fixxer.color.text,
+  },
+  title: {
+    fontFamily: FixxerFonts.headline.semibold,
+    fontSize: Fixxer.font.headlineMd,
+    lineHeight: 26,
+    color: Fixxer.color.text,
+  },
+  body: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: Fixxer.font.bodyMd,
+    lineHeight: 24,
+    color: Fixxer.color.text,
+  },
+  bodyMuted: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: Fixxer.font.bodyMd,
+    lineHeight: 24,
+    color: Fixxer.color.textMuted,
+  },
   label: {
-    fontSize: 12,
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: Fixxer.font.label,
     lineHeight: 16,
-    fontWeight: '700',
-    letterSpacing: 0.5,
+    letterSpacing: 1.6,
     textTransform: 'uppercase',
     color: Fixxer.color.textMuted,
   },
-  caption: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: Fixxer.color.textFaint },
+  caption: {
+    fontFamily: FixxerFonts.body.medium,
+    fontSize: Fixxer.font.caption,
+    lineHeight: 18,
+    color: Fixxer.color.textFaint,
+  },
+  /** Italic Newsreader accent — matches website `italic text-primary` emphasis. */
+  accent: {
+    fontFamily: FixxerFonts.headline.boldItalic,
+    fontSize: Fixxer.font.headlineLg,
+    lineHeight: 30,
+    color: Fixxer.color.brand,
+  },
 });

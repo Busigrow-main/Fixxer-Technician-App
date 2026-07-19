@@ -30,7 +30,9 @@ These endpoints have a typed client in `src/lib/api/*` and are called from a scr
 | `POST /v1/profile/profile-picture` | Profile setup | Best-effort until real upload exists |
 | `GET  /v1/dashboard` | Schedule | Today's earnings + counts |
 | `GET  /v1/jobs` | Schedule | Requests / in-progress / upcoming buckets |
+| `GET  /v1/jobs/available` | Schedule | Open marketplace offers (pincode + category) |
 | `GET  /v1/jobs/:id` | Job details / diagnosis / payment | Formatted detail |
+| `POST /v1/jobs/:id/claim` | Job details | First-wins pickup of OPEN jobs |
 | `POST /v1/jobs/:id/accept` | Job details | |
 | `POST /v1/jobs/:id/reject` | Job details | |
 | `POST /v1/jobs/:id/status` | Job details, diagnosis | EN_ROUTE → IN_PROGRESS → COMPLETED |
@@ -43,8 +45,10 @@ These endpoints have a typed client in `src/lib/api/*` and are called from a scr
 | `POST /v1/jobs/:id/close` | Job details, payment | Requires OTP/signature + payment |
 | `GET  /v1/earnings` | Earnings | daily / weekly / monthly summary |
 | `GET  /v1/earnings/history` | Earnings | Payout list |
-| `GET  /v1/notifications` | Alerts tab | |
+| `GET  /v1/notifications` | Alerts tab | Tap NEW_JOB → opens job |
 | `POST /v1/notifications/read` | Alerts tab | Mark all / selected read |
+| `POST /v1/notifications/register-token` | Root layout (when ready) | Expo push token |
+| `POST /v1/profile/availability` | Schedule toggle | AVAILABLE / UNAVAILABLE |
 
 ---
 
@@ -90,23 +94,18 @@ Ordered by launch priority.
 
 ### P1 — needed shortly after launch
 
-4. **Availability toggle endpoint** (e.g. `POST /v1/profile/availability { status }`).
-   The Schedule "Accepting Jobs" switch has no backend — `PUT /v1/profile` does not
-   accept `availabilityStatus`. The toggle is currently local-only.
-
-5. **Push notifications + device registration** (e.g. `POST /v1/notifications/register-token`).
-   Alerts are pull-only via `GET /v1/notifications`. No Expo push token registration
-   or server-side push delivery exists, so techs won't get real-time job alerts.
-
-6. **Device location / live tracking.**
+4. **Device location / live tracking.**
    `arrival` accepts `lat/lng` but the app sends a hardcoded default
    (`DEFAULT_GPS`, no `expo-location`). Needs (a) `expo-location` on the client and
    (b) optionally a periodic location-update endpoint for live ETA/routing.
 
-7. **Session/`me` endpoint** (`GET /v1/auth/me` → user + technician).
+5. **Session/`me` endpoint** (`GET /v1/auth/me` → user + technician).
    The app reconstructs identity from the cached `verify-otp` payload + onboarding
    progress. A single source-of-truth endpoint would simplify rehydration and avoid
    stale cached users.
+
+~~Availability toggle~~ and ~~push token registration~~ are now wired
+(`POST /v1/profile/availability`, `POST /v1/notifications/register-token`).
 
 ### P2 — nice to have
 

@@ -14,7 +14,11 @@ export default function TabsLayout() {
           backgroundColor: Fixxer.color.surface,
           borderTopColor: Fixxer.color.border,
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarLabelStyle: {
+          fontFamily: 'Inter_700Bold',
+          fontSize: 11,
+          letterSpacing: 0.3,
+        },
       }}>
       <Tabs.Screen
         name="schedule"

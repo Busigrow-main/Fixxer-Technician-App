@@ -1,15 +1,22 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter, type Href } from 'expo-router';
 
 import { EmptyView, ErrorView, LoadingView } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import * as notificationsApi from '@/lib/api/notifications';
 import { formatDate } from '@/lib/format';
 import type { AppNotification } from '@/lib/api/types';
 
+function bookingIdFrom(n: AppNotification): string | null {
+  const raw = n.data?.bookingId;
+  return typeof raw === 'string' && raw.length > 0 ? raw : null;
+}
+
 export default function NotificationsScreen() {
+  const router = useRouter();
   const state = useAsync<AppNotification[]>(() => notificationsApi.listNotifications());
   const items = state.data ?? [];
   const unread = items.filter((n) => !n.read).length;
@@ -17,6 +24,26 @@ export default function NotificationsScreen() {
   async function markAll() {
     await notificationsApi.markRead();
     state.refresh();
+  }
+
+  async function openNotification(n: AppNotification) {
+    if (!n.read) {
+      try {
+        await notificationsApi.markRead([n._id]);
+        state.setData(
+          (state.data ?? []).map((item) =>
+            item._id === n._id ? { ...item, read: true } : item,
+          ),
+        );
+      } catch {
+        // Still allow navigation.
+      }
+    }
+
+    const bookingId = bookingIdFrom(n);
+    if (bookingId && (n.type === 'NEW_JOB' || n.type === 'JOB_TAKEN')) {
+      router.push(`/job/${bookingId}` as Href);
+    }
   }
 
   return (
@@ -39,21 +66,32 @@ export default function NotificationsScreen() {
           icon="bell.slash"
           iconFallback="🔕"
           title="No notifications"
-          message="Job assignments and updates will appear here."
+          message="New jobs in your area and updates will appear here."
         />
       ) : (
-        items.map((n) => (
-          <Card key={n._id} style={[styles.card, !n.read && styles.unread]}>
-            <View style={styles.cardHead}>
-              <Text style={styles.cardTitle} numberOfLines={1}>
-                {n.title}
-              </Text>
-              {!n.read ? <View style={styles.dot} /> : null}
-            </View>
-            <Text style={styles.body}>{n.body}</Text>
-            <Text style={styles.time}>{formatDate(n.createdAt)}</Text>
-          </Card>
-        ))
+        items.map((n) => {
+          const tappable = !!bookingIdFrom(n);
+          return (
+            <Card
+              key={n._id}
+              style={[styles.card, !n.read && styles.unread]}
+              onPress={tappable ? () => openNotification(n) : undefined}>
+              <View style={styles.cardHead}>
+                <Text style={styles.cardTitle} numberOfLines={1}>
+                  {n.title}
+                </Text>
+                {!n.read ? <View style={styles.dot} /> : null}
+              </View>
+              <Text style={styles.body}>{n.body}</Text>
+              <Text style={styles.time}>{formatDate(n.createdAt)}</Text>
+              {tappable ? (
+                <Text style={styles.cta}>
+                  {n.type === 'NEW_JOB' ? 'Tap to view job →' : 'Tap to open →'}
+                </Text>
+              ) : null}
+            </Card>
+          );
+        })
       )}
     </Screen>
   );
@@ -61,13 +99,41 @@ export default function NotificationsScreen() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
-  markAll: { color: Fixxer.color.brand, fontWeight: '700', fontSize: 14 },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 28,
+    color: Fixxer.color.text,
+  },
+  markAll: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.brand,
+    fontSize: 14,
+  },
   card: { gap: 6 },
   unread: { borderLeftWidth: 4, borderLeftColor: Fixxer.color.brand },
   cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cardTitle: { flex: 1, fontSize: 16, fontWeight: '800', color: Fixxer.color.text },
+  cardTitle: {
+    flex: 1,
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 16,
+    color: Fixxer.color.text,
+  },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Fixxer.color.brand },
-  body: { fontSize: 14, lineHeight: 20, color: Fixxer.color.textMuted },
-  time: { fontSize: 12, color: Fixxer.color.textFaint },
+  body: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: Fixxer.color.textMuted,
+  },
+  time: {
+    fontFamily: FixxerFonts.body.medium,
+    fontSize: 12,
+    color: Fixxer.color.textFaint,
+  },
+  cta: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 12,
+    color: Fixxer.color.brand,
+    marginTop: 2,
+  },
 });

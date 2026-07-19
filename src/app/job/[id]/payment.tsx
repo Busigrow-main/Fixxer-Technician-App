@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Button, ErrorView, Icon, LoadingView, SectionHeader } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { ApiError } from '@/lib/api/client';
 import * as jobsApi from '@/lib/api/jobs';
@@ -112,13 +112,33 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 26,
+    color: Fixxer.color.text,
+  },
   summary: { gap: 4 },
   row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6 },
-  rowLabel: { fontSize: 15, color: Fixxer.color.textMuted },
-  rowValue: { fontSize: 15, fontWeight: '700', color: Fixxer.color.text },
-  rowStrong: { fontSize: 17, fontWeight: '800', color: Fixxer.color.text },
-  rowStrongValue: { fontSize: 20, fontWeight: '900', color: Fixxer.color.brand },
+  rowLabel: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    color: Fixxer.color.textMuted,
+  },
+  rowValue: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 15,
+    color: Fixxer.color.text,
+  },
+  rowStrong: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 17,
+    color: Fixxer.color.text,
+  },
+  rowStrongValue: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 20,
+    color: Fixxer.color.brand,
+  },
   divider: { height: 1, backgroundColor: Fixxer.color.border, marginVertical: 6 },
   methods: { flexDirection: 'row', gap: 10 },
   method: {
@@ -131,8 +151,19 @@ const styles = StyleSheet.create({
     borderColor: Fixxer.color.border,
     backgroundColor: Fixxer.color.surface,
   },
-  methodActive: { borderColor: Fixxer.color.brand, borderWidth: 2, backgroundColor: Fixxer.color.brandTint },
-  methodLabel: { fontSize: 14, fontWeight: '700', color: Fixxer.color.textMuted },
+  methodActive: {
+    borderColor: Fixxer.color.brand,
+    borderWidth: 2,
+    backgroundColor: Fixxer.color.brandTint,
+  },
+  methodLabel: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 14,
+    color: Fixxer.color.textMuted,
+  },
   methodLabelActive: { color: Fixxer.color.brand },
-  error: { color: Fixxer.color.danger, fontWeight: '600' },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: Fixxer.color.danger,
+  },
 });

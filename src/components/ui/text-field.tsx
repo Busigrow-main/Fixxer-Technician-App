@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 
 interface TextFieldProps extends TextInputProps {
   label?: string;
@@ -19,7 +19,7 @@ interface TextFieldProps extends TextInputProps {
   containerStyle?: StyleProp<ViewStyle>;
 }
 
-/** High-contrast input with a persistent inline label (per DESIGN.md). */
+/** High-contrast input with a persistent uppercase micro-label (website pattern). */
 export function TextField({
   label,
   hint,
@@ -35,7 +35,7 @@ export function TextField({
   const borderColor = error
     ? Fixxer.color.danger
     : focused
-      ? Fixxer.color.ink
+      ? Fixxer.color.brand
       : Fixxer.color.borderStrong;
 
   return (
@@ -69,9 +69,9 @@ export function TextField({
 const styles = StyleSheet.create({
   container: { gap: 6 },
   label: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.5,
+    fontFamily: FixxerFonts.body.black,
+    fontSize: 10,
+    letterSpacing: 2,
     textTransform: 'uppercase',
     color: Fixxer.color.textMuted,
   },
@@ -85,8 +85,26 @@ const styles = StyleSheet.create({
     backgroundColor: Fixxer.color.surface,
     gap: Fixxer.space.sm,
   },
-  prefix: { fontSize: 16, fontWeight: '700', color: Fixxer.color.text },
-  input: { flex: 1, fontSize: 16, color: Fixxer.color.text, paddingVertical: 14 },
-  hint: { fontSize: 13, color: Fixxer.color.textFaint },
-  error: { fontSize: 13, color: Fixxer.color.danger, fontWeight: '600' },
+  prefix: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 16,
+    color: Fixxer.color.text,
+  },
+  input: {
+    flex: 1,
+    fontFamily: FixxerFonts.body.medium,
+    fontSize: 16,
+    color: Fixxer.color.text,
+    paddingVertical: 14,
+  },
+  hint: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 13,
+    color: Fixxer.color.textFaint,
+  },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 13,
+    color: Fixxer.color.danger,
+  },
 });

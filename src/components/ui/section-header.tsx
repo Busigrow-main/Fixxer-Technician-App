@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { Icon } from './icon';
 import type { SymbolViewProps } from 'expo-symbols';
 
@@ -33,10 +33,10 @@ const styles = StyleSheet.create({
   },
   left: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   title: {
-    fontSize: 13,
-    fontWeight: '800',
-    letterSpacing: 0.6,
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 11,
+    letterSpacing: 1.8,
     textTransform: 'uppercase',
-    color: Fixxer.color.textMuted,
+    color: Fixxer.color.brand,
   },
 });

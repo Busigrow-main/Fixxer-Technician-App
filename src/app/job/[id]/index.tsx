@@ -5,7 +5,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo
 import { Button, ErrorView, LoadingView, SectionHeader, StatusChip } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { DEFAULT_GPS } from '@/constants/config';
 import { useAsync } from '@/hooks/use-async';
 import { ApiError } from '@/lib/api/client';
@@ -36,10 +36,25 @@ export default function JobDetailsScreen() {
     try {
       const updated = await fn();
       state.setData(updated);
+      return updated;
     } catch (err) {
-      setActionError(err instanceof ApiError ? err.message : 'Action failed. Try again.');
+      const message =
+        err instanceof ApiError
+          ? err.status === 409
+            ? 'This job was already claimed by another technician.'
+            : err.message
+          : 'Action failed. Try again.';
+      setActionError(message);
+      return null;
     } finally {
       setActing(false);
+    }
+  }
+
+  async function handleClaim() {
+    const updated = await run(() => jobsApi.claimJob(id));
+    if (updated) {
+      // Claimed — stay on detail so they can start arrival flow.
     }
   }
 
@@ -57,12 +72,22 @@ export default function JobDetailsScreen() {
     );
 
   const pending = job.assignmentStatus === 'PENDING_ACCEPTANCE';
+  const openClaim = job.dispatchStatus === 'OPEN';
   const footer = renderFooter();
 
   return (
     <Screen scroll footer={footer} refreshing={state.refreshing} onRefresh={state.refresh}>
       <View style={styles.titleRow}>
-        <StatusChip status={pending ? 'PENDING_ACCEPTANCE' : job.status} />
+        <StatusChip
+          status={
+            openClaim
+              ? 'PENDING_ACCEPTANCE'
+              : pending
+                ? 'PENDING_ACCEPTANCE'
+                : job.status
+          }
+          label={openClaim ? 'Open' : undefined}
+        />
         {job.isAmc ? <StatusChip tone="warning" label="AMC" /> : null}
       </View>
       <Text style={styles.title}>{serviceName(job)}</Text>
@@ -118,6 +143,12 @@ export default function JobDetailsScreen() {
         <View style={styles.doneRow}>
           <Text style={styles.doneText}>✓ Job closed</Text>
         </View>
+      );
+    }
+
+    if (openClaim) {
+      return (
+        <Button label="Claim Job" loading={acting} onPress={handleClaim} />
       );
     }
 
@@ -201,10 +232,29 @@ function InfoRow({ label, value, strong }: { label: string; value: string; stron
 
 const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', gap: 8 },
-  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text, marginTop: 4 },
-  desc: { fontSize: 15, lineHeight: 22, color: Fixxer.color.textMuted },
-  client: { fontSize: 18, fontWeight: '800', color: Fixxer.color.text },
-  clientMeta: { fontSize: 14, color: Fixxer.color.textMuted, marginTop: 4 },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 26,
+    color: Fixxer.color.text,
+    marginTop: 4,
+  },
+  desc: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    lineHeight: 22,
+    color: Fixxer.color.textMuted,
+  },
+  client: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 18,
+    color: Fixxer.color.text,
+  },
+  clientMeta: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 14,
+    color: Fixxer.color.textMuted,
+    marginTop: 4,
+  },
   callBtn: { marginTop: 12 },
   infoCard: { gap: 0 },
   infoRow: {
@@ -214,12 +264,28 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Fixxer.color.border,
   },
-  infoLabel: { fontSize: 14, color: Fixxer.color.textFaint, fontWeight: '600' },
-  infoValue: { fontSize: 14, color: Fixxer.color.text, fontWeight: '700' },
+  infoLabel: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 14,
+    color: Fixxer.color.textFaint,
+  },
+  infoValue: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 14,
+    color: Fixxer.color.text,
+  },
   infoStrong: { fontSize: 16, color: Fixxer.color.brand },
-  error: { color: Fixxer.color.danger, fontWeight: '600', marginTop: 8 },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: Fixxer.color.danger,
+    marginTop: 8,
+  },
   footerRow: { flexDirection: 'row', gap: 12 },
   flex1: { flex: 1 },
   doneRow: { alignItems: 'center', paddingVertical: 8 },
-  doneText: { color: Fixxer.color.success, fontWeight: '800', fontSize: 16 },
+  doneText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.success,
+    fontSize: 16,
+  },
 });

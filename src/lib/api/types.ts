@@ -16,6 +16,7 @@ export type VerificationStatus =
   | 'REJECTED';
 
 export type JobStatus =
+  | 'PENDING'
   | 'ASSIGNED'
   | 'EN_ROUTE'
   | 'IN_PROGRESS'
@@ -23,7 +24,8 @@ export type JobStatus =
   | 'PAYMENT_COLLECTED'
   | 'CONFIRMED'
   | 'CANCELLED'
-  | 'PENDING_ACCEPTANCE';
+  | 'PENDING_ACCEPTANCE'
+  | 'RESCHEDULED';
 
 export interface TechnicianSummary {
   id: string;
@@ -130,6 +132,7 @@ export interface Job {
   _id: string;
   status: JobStatus;
   assignmentStatus?: string;
+  dispatchStatus?: 'OPEN' | 'CLAIMED' | 'EXPIRED' | 'NEEDS_ADMIN' | 'ADMIN_ASSIGNED';
   description?: string;
   scheduledDate?: string;
   scheduledSlot?: string;

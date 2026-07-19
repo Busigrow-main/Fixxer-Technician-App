@@ -26,3 +26,8 @@ export function updateProfile(payload: UpdateProfilePayload) {
 export function setProfilePicture(photoUrl: string) {
   return api.post<TechnicianProfile>('/v1/profile/profile-picture', { photoUrl });
 }
+
+/** POST /v1/profile/availability */
+export function setAvailability(status: 'AVAILABLE' | 'UNAVAILABLE' | 'ON_JOB') {
+  return api.post<TechnicianProfile>('/v1/profile/availability', { status });
+}

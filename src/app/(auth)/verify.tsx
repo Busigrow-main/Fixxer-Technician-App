@@ -12,7 +12,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { Button, Wordmark } from '@/components/ui';
 import { Card } from '@/components/ui/card';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
 import { ApiError } from '@/lib/api/client';
 
@@ -120,11 +120,20 @@ export default function VerifyScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Fixxer.color.brandTint },
+  root: { flex: 1, backgroundColor: Fixxer.color.background },
   center: { flex: 1, justifyContent: 'center', paddingHorizontal: Fixxer.layout.screenPadding },
   card: { padding: Fixxer.space.xxl, gap: Fixxer.space.xl, borderRadius: Fixxer.radius.xl },
-  sub: { textAlign: 'center', color: Fixxer.color.textMuted, fontSize: 15, lineHeight: 22 },
-  phone: { fontWeight: '800', color: Fixxer.color.text },
+  sub: {
+    fontFamily: FixxerFonts.body.regular,
+    textAlign: 'center',
+    color: Fixxer.color.textMuted,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  phone: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.text,
+  },
   otpRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   otpCell: {
     flex: 1,
@@ -136,11 +145,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  otpCellActive: { borderColor: Fixxer.color.ink, borderWidth: 2 },
-  otpDigit: { fontSize: 22, fontWeight: '800', color: Fixxer.color.text },
+  otpCellActive: { borderColor: Fixxer.color.brand, borderWidth: 2 },
+  otpDigit: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 22,
+    color: Fixxer.color.text,
+  },
   hiddenInput: { position: 'absolute', opacity: 0, height: 1, width: 1 },
-  error: { textAlign: 'center', color: Fixxer.color.danger, fontWeight: '600' },
-  devHint: { textAlign: 'center', color: Fixxer.color.info, fontWeight: '700', fontSize: 13 },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    textAlign: 'center',
+    color: Fixxer.color.danger,
+  },
+  devHint: {
+    fontFamily: FixxerFonts.body.bold,
+    textAlign: 'center',
+    color: Fixxer.color.info,
+    fontSize: 13,
+  },
   actions: { flexDirection: 'row', justifyContent: 'space-between' },
-  link: { color: Fixxer.color.brand, fontWeight: '700', fontSize: 14 },
+  link: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.brand,
+    fontSize: 14,
+  },
 });

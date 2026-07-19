@@ -4,15 +4,13 @@ import { useRouter, type Href } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ui';
-import { Fixxer } from '@/constants/theme';
+import { Button, Wordmark } from '@/components/ui';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { SERVICE_CATEGORIES } from '@/constants/catalog';
 import { useAuth } from '@/context/auth-context';
 import { ApiError } from '@/lib/api/client';
 import * as onboardingApi from '@/lib/api/onboarding';
 import { pickImage } from '@/lib/media';
-
-const B = Fixxer.bauhaus;
 
 export default function ProfileSetupScreen() {
   const router = useRouter();
@@ -88,18 +86,22 @@ export default function ProfileSetupScreen() {
   return (
     <SafeAreaView style={styles.root} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.brand}>FIXXER</Text>
+        <Wordmark size={22} align="left" />
         <View style={styles.stepBadge}>
           <Text style={styles.stepText}>STEP 1 OF 3</Text>
         </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>SETUP{'\n'}YOUR PROFILE</Text>
+        <Text style={styles.title}>
+          Setup{'\n'}
+          <Text style={styles.titleAccent}>your profile</Text>
+        </Text>
         <Text style={styles.lead}>
           Define your expertise and verify your identity to start receiving
           high-paying repair jobs in your area.
         </Text>
+        <View style={styles.underline} />
 
         <View style={styles.block}>
           <Text style={styles.blockLabel}>Profile Photo</Text>
@@ -112,7 +114,7 @@ export default function ProfileSetupScreen() {
               )}
             </View>
             <Pressable style={styles.chooseBtn} onPress={handlePhoto}>
-              <Text style={styles.chooseText}>{photo ? 'CHANGE FILE' : 'CHOOSE FILE'}</Text>
+              <Text style={styles.chooseText}>{photo ? 'Change file' : 'Choose file'}</Text>
             </Pressable>
           </View>
         </View>
@@ -131,7 +133,7 @@ export default function ProfileSetupScreen() {
             }}
             keyboardType="number-pad"
             placeholder="400001"
-            placeholderTextColor="#9a958c"
+            placeholderTextColor={Fixxer.color.textFaint}
           />
           {checkingPin ? (
             <Text style={styles.pinHint}>Checking availability…</Text>
@@ -172,13 +174,7 @@ export default function ProfileSetupScreen() {
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
-        <Button
-          label="Continue"
-          onPress={handleSubmit}
-          loading={loading}
-          disabled={!canSubmit}
-          style={styles.cta}
-        />
+        <Button label="Continue" onPress={handleSubmit} loading={loading} disabled={!canSubmit} />
         <View style={{ height: 24 }} />
       </ScrollView>
     </SafeAreaView>
@@ -192,102 +188,182 @@ function Field({
   return (
     <View style={styles.field}>
       <Text style={styles.blockLabel}>{label}</Text>
-      <TextInput style={styles.input} placeholderTextColor="#9a958c" {...props} />
+      <TextInput
+        style={styles.input}
+        placeholderTextColor={Fixxer.color.textFaint}
+        {...props}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: B.paper },
+  root: { flex: 1, backgroundColor: Fixxer.color.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: Fixxer.layout.screenPadding,
     paddingVertical: 12,
   },
-  brand: { fontSize: 20, fontWeight: '900', letterSpacing: 1, color: B.ink },
-  stepBadge: { backgroundColor: B.yellow, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 4 },
-  stepText: { fontSize: 11, fontWeight: '800', color: B.ink, letterSpacing: 0.5 },
-  content: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },
-  title: { fontSize: 34, fontWeight: '900', color: B.ink, letterSpacing: -0.5, lineHeight: 38 },
-  lead: { fontSize: 15, lineHeight: 22, color: B.textMuted },
+  stepBadge: {
+    backgroundColor: Fixxer.color.brandTint,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: Fixxer.radius.pill,
+  },
+  stepText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 10,
+    color: Fixxer.color.brand,
+    letterSpacing: 1,
+  },
+  content: {
+    paddingHorizontal: Fixxer.layout.screenPadding,
+    paddingBottom: 20,
+    gap: 16,
+  },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 34,
+    color: Fixxer.color.text,
+    letterSpacing: -0.6,
+    lineHeight: 40,
+  },
+  titleAccent: {
+    fontFamily: FixxerFonts.headline.boldItalic,
+    color: Fixxer.color.brand,
+  },
+  underline: {
+    width: 48,
+    height: 3,
+    borderRadius: Fixxer.radius.pill,
+    backgroundColor: Fixxer.color.brand,
+    marginTop: -8,
+  },
+  lead: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    lineHeight: 22,
+    color: Fixxer.color.textMuted,
+  },
   block: { gap: 8 },
   blockLabel: {
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 0.5,
+    fontFamily: FixxerFonts.body.black,
+    fontSize: 10,
+    letterSpacing: 1.6,
     textTransform: 'uppercase',
-    color: B.ink,
+    color: Fixxer.color.textMuted,
   },
   photoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    borderWidth: 2,
-    borderColor: B.ink,
-    backgroundColor: B.surface,
+    borderWidth: 1,
+    borderColor: Fixxer.color.border,
+    backgroundColor: Fixxer.color.surface,
     padding: 14,
-    borderRadius: 4,
+    borderRadius: Fixxer.radius.xl,
   },
   photoWrap: {
     width: 60,
     height: 60,
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: B.ink,
+    borderRadius: Fixxer.radius.md,
+    borderWidth: 1,
+    borderColor: Fixxer.color.border,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    backgroundColor: B.paperAlt,
+    backgroundColor: Fixxer.color.surfaceMuted,
   },
   photo: { width: '100%', height: '100%' },
   photoPlaceholder: { fontSize: 26 },
-  chooseBtn: { backgroundColor: B.ink, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 4 },
-  chooseText: { color: '#fff', fontWeight: '800', fontSize: 12, letterSpacing: 0.5 },
+  chooseBtn: {
+    backgroundColor: Fixxer.color.ink,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: Fixxer.radius.md,
+  },
+  chooseText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.onInk,
+    fontSize: 12,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
   field: { gap: 8 },
   input: {
-    borderWidth: 2,
-    borderColor: B.ink,
-    borderRadius: 4,
-    backgroundColor: B.surface,
+    borderWidth: 1.5,
+    borderColor: Fixxer.color.borderStrong,
+    borderRadius: Fixxer.radius.md,
+    backgroundColor: Fixxer.color.surface,
     paddingHorizontal: 14,
     minHeight: 52,
+    fontFamily: FixxerFonts.body.medium,
     fontSize: 16,
-    fontWeight: '600',
-    color: B.ink,
+    color: Fixxer.color.text,
   },
-  pinHint: { fontSize: 13, color: B.textMuted, fontWeight: '600' },
-  pinOk: { color: '#1d8127' },
-  tradeHeading: { marginTop: 8, fontSize: 14 },
-  tradeSub: { fontSize: 13, color: B.textMuted, marginTop: -8 },
+  pinHint: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 13,
+    color: Fixxer.color.textMuted,
+  },
+  pinOk: { color: Fixxer.color.success },
+  tradeHeading: { marginTop: 8, fontSize: 11 },
+  tradeSub: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 13,
+    color: Fixxer.color.textMuted,
+    marginTop: -8,
+  },
   trades: { gap: 10 },
   trade: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    borderWidth: 2,
-    borderColor: B.ink,
-    borderRadius: 4,
-    backgroundColor: B.surface,
+    borderWidth: 1,
+    borderColor: Fixxer.color.border,
+    borderRadius: Fixxer.radius.xl,
+    backgroundColor: Fixxer.color.surface,
     paddingHorizontal: 14,
     paddingVertical: 14,
   },
-  tradeActive: { backgroundColor: B.yellow },
+  tradeActive: {
+    backgroundColor: Fixxer.color.brandTint,
+    borderColor: Fixxer.color.brand,
+  },
   tradeEmoji: { fontSize: 20 },
-  tradeLabel: { flex: 1, fontSize: 15, fontWeight: '700', color: B.ink },
-  tradeLabelActive: { fontWeight: '900' },
+  tradeLabel: {
+    flex: 1,
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 15,
+    color: Fixxer.color.text,
+  },
+  tradeLabelActive: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.brand,
+  },
   check: {
     width: 22,
     height: 22,
-    borderWidth: 2,
-    borderColor: B.ink,
-    borderRadius: 3,
+    borderWidth: 1.5,
+    borderColor: Fixxer.color.borderStrong,
+    borderRadius: Fixxer.radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  checkActive: { backgroundColor: B.ink },
-  checkMark: { color: B.yellow, fontWeight: '900', fontSize: 13 },
-  error: { color: '#cc0000', fontWeight: '700', fontSize: 14 },
-  cta: { marginTop: 8, backgroundColor: B.ink },
+  checkActive: {
+    backgroundColor: Fixxer.color.brand,
+    borderColor: Fixxer.color.brand,
+  },
+  checkMark: {
+    color: Fixxer.color.onBrand,
+    fontFamily: FixxerFonts.body.black,
+    fontSize: 13,
+  },
+  error: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.danger,
+    fontSize: 14,
+  },
 });

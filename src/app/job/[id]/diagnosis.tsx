@@ -6,7 +6,7 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Button, ErrorView, LoadingView, SectionHeader, TextField } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAsync } from '@/hooks/use-async';
 import { ApiError } from '@/lib/api/client';
 import * as jobsApi from '@/lib/api/jobs';
@@ -199,8 +199,17 @@ export default function DiagnosisScreen() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 26, fontWeight: '900', color: Fixxer.color.text },
-  lead: { fontSize: 15, lineHeight: 22, color: Fixxer.color.textMuted },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 26,
+    color: Fixxer.color.text,
+  },
+  lead: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    lineHeight: 22,
+    color: Fixxer.color.textMuted,
+  },
   photoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   photo: { width: 88, height: 88, borderRadius: Fixxer.radius.md },
   addPhoto: {
@@ -214,8 +223,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addPhotoText: { fontSize: 26, color: Fixxer.color.textFaint, lineHeight: 28 },
-  addPhotoLabel: { fontSize: 11, color: Fixxer.color.textFaint, fontWeight: '600' },
-  textarea: { minHeight: 96, fontSize: 15, color: Fixxer.color.text, textAlignVertical: 'top' },
+  addPhotoLabel: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 11,
+    color: Fixxer.color.textFaint,
+  },
+  textarea: {
+    minHeight: 96,
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    color: Fixxer.color.text,
+    textAlignVertical: 'top',
+  },
   charges: { flexDirection: 'row', gap: 12 },
   flex1: { flex: 1 },
   totalCard: {
@@ -223,10 +242,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    borderRadius: Fixxer.radius.xl,
   },
-  totalLabel: { color: '#c9c9cf', fontSize: 13, fontWeight: '800', letterSpacing: 1 },
-  totalValue: { color: '#fff', fontSize: 26, fontWeight: '900' },
+  totalLabel: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: '#c9c9cf',
+    fontSize: 11,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  totalValue: {
+    fontFamily: FixxerFonts.headline.bold,
+    color: '#fff',
+    fontSize: 26,
+  },
   otpCard: { gap: 12 },
-  devHint: { color: Fixxer.color.info, fontWeight: '700', fontSize: 13 },
-  error: { color: Fixxer.color.danger, fontWeight: '600' },
+  devHint: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.info,
+    fontSize: 13,
+  },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: Fixxer.color.danger,
+  },
 });

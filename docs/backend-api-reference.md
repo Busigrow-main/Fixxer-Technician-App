@@ -315,9 +315,11 @@ Requires **active technician**.
 | Method | Path | Auth | Status | Description |
 |---|---|---|---|---|
 | `GET` | `/v1/jobs` | JWT + Active | **Complete** | List jobs. Query: `?filter=ASSIGNED\|COMPLETED\|CANCELLED\|TODAY`. |
-| `GET` | `/v1/jobs/:jobId` | JWT + Active | **Complete** | Job detail with `customer`, `address`, `problem`, `estimatedAmount`, `location`, `otpRequired`. |
-| `POST` | `/v1/jobs/:jobId/accept` | JWT + Active | **Complete** | Accept pending assignment. |
-| `POST` | `/v1/jobs/:jobId/reject` | JWT + Active | **Complete** | Body: `{ reason }`. Declines and unassigns. |
+| `GET` | `/v1/jobs/available` | JWT + Active | **Complete** | Open marketplace jobs matching tech pincode + categories (`dispatchStatus=OPEN`). |
+| `GET` | `/v1/jobs/:jobId` | JWT + Active | **Complete** | Job detail with `customer`, `address`, `problem`, `estimatedAmount`, `location`, `otpRequired`. Also allows viewing eligible OPEN jobs. |
+| `POST` | `/v1/jobs/:jobId/claim` | JWT + Active | **Complete** | Atomic first-wins claim of an OPEN job → `ASSIGNED` + `ACCEPTED`. Returns 409 if taken. |
+| `POST` | `/v1/jobs/:jobId/accept` | JWT + Active | **Complete** | Accept pending admin assignment. |
+| `POST` | `/v1/jobs/:jobId/reject` | JWT + Active | **Complete** | Body: `{ reason }`. Declines, re-opens dispatch, rebroadcasts. |
 | `POST` | `/v1/jobs/:jobId/status` | JWT + Active | **Complete** | Body: `{ status }`. Enforces sequential `JOB_STATUS_FLOW`. |
 | `POST` | `/v1/jobs/:jobId/arrival` | JWT + Active | **Complete** | Body: `{ lat, lng }`. Sets `EN_ROUTE` + GPS. |
 | `POST` | `/v1/jobs/:jobId/generate-otp` | JWT + Active | **Partial** | Generates OTP; SMS not integrated. Returns `{ sent, devOtp? }`. |
@@ -345,8 +347,9 @@ Requires **active technician**.
 
 | Method | Path | Auth | Status | Description |
 |---|---|---|---|---|
-| `GET` | `/v1/notifications` | JWT + Tech | **Complete** | List in-app notifications (DB only; no push). |
+| `GET` | `/v1/notifications` | JWT + Tech | **Complete** | List in-app notifications. |
 | `POST` | `/v1/notifications/read` | JWT + Tech | **Complete** | Body: `{ notificationIds?: string[] }`. Mark read (all unread if IDs omitted). |
+| `POST` | `/v1/notifications/register-token` | JWT + Tech | **Complete** | Body: `{ token }` — Expo push token; used for NEW_JOB alerts. |
 
 ---
 
@@ -357,6 +360,7 @@ Requires **active technician**.
 | `GET` | `/v1/profile` | JWT + Tech | **Complete** | Full technician document. |
 | `PUT` | `/v1/profile` | JWT + Tech | **Complete** | Update `{ name, address, city, profilePhotoUrl, bankDetails, upiId, email }`. |
 | `POST` | `/v1/profile/profile-picture` | JWT + Tech | **Complete** | Body: `{ photoUrl }`. |
+| `POST` | `/v1/profile/availability` | JWT + Tech | **Complete** | Body: `{ status: 'AVAILABLE'\|'UNAVAILABLE'\|'ON_JOB' }`. |
 
 ---
 

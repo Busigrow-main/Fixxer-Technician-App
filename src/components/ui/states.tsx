@@ -1,6 +1,6 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { Button } from './button';
 import { Icon } from './icon';
 import type { SymbolViewProps } from 'expo-symbols';
@@ -64,7 +64,17 @@ const styles = StyleSheet.create({
     gap: Fixxer.space.sm,
     padding: Fixxer.space.xxl,
   },
-  title: { fontSize: 18, fontWeight: '700', color: Fixxer.color.text },
-  muted: { fontSize: 14, color: Fixxer.color.textMuted, textAlign: 'center' },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 20,
+    color: Fixxer.color.text,
+  },
+  muted: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: Fixxer.color.textMuted,
+    textAlign: 'center',
+  },
   action: { marginTop: Fixxer.space.md },
 });

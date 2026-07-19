@@ -5,7 +5,7 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button, ErrorView, LoadingView, SectionHeader, StatusChip, TextField } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { categoryLabel } from '@/constants/catalog';
 import { useAuth } from '@/context/auth-context';
 import { useAsync } from '@/hooks/use-async';
@@ -202,14 +202,34 @@ const styles = StyleSheet.create({
     borderColor: Fixxer.color.brand,
   },
   avatarImg: { width: '100%', height: '100%' },
-  avatarInitial: { fontSize: 34, fontWeight: '900', color: Fixxer.color.brand },
-  name: { fontSize: 22, fontWeight: '900', color: Fixxer.color.text },
-  phone: { fontSize: 15, color: Fixxer.color.textMuted, fontWeight: '600' },
+  avatarInitial: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 34,
+    color: Fixxer.color.brand,
+  },
+  name: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 22,
+    color: Fixxer.color.text,
+  },
+  phone: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 15,
+    color: Fixxer.color.textMuted,
+  },
   badges: { flexDirection: 'row', gap: 8, marginTop: 4 },
   statsRow: { flexDirection: 'row', gap: 10 },
   stat: { flex: 1, alignItems: 'center', gap: 2 },
-  statValue: { fontSize: 22, fontWeight: '900', color: Fixxer.color.text },
-  statLabel: { fontSize: 12, fontWeight: '600', color: Fixxer.color.textFaint },
+  statValue: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 22,
+    color: Fixxer.color.text,
+  },
+  statLabel: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 12,
+    color: Fixxer.color.textFaint,
+  },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     backgroundColor: Fixxer.color.surfaceSunken,
@@ -217,9 +237,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  chipText: { fontSize: 13, fontWeight: '700', color: Fixxer.color.textMuted },
-  muted: { color: Fixxer.color.textFaint },
-  edit: { color: Fixxer.color.brand, fontWeight: '700', fontSize: 14 },
+  chipText: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 13,
+    color: Fixxer.color.textMuted,
+  },
+  muted: {
+    fontFamily: FixxerFonts.body.regular,
+    color: Fixxer.color.textFaint,
+  },
+  edit: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.brand,
+    fontSize: 14,
+  },
   form: { gap: 12 },
   formActions: { flexDirection: 'row', gap: 12 },
   flex1: { flex: 1 },
@@ -231,8 +262,20 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Fixxer.color.border,
   },
-  infoLabel: { fontSize: 14, color: Fixxer.color.textFaint, fontWeight: '600' },
-  infoValue: { fontSize: 14, color: Fixxer.color.text, fontWeight: '700', maxWidth: '60%' },
-  error: { color: Fixxer.color.danger, fontWeight: '600' },
+  infoLabel: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 14,
+    color: Fixxer.color.textFaint,
+  },
+  infoValue: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 14,
+    color: Fixxer.color.text,
+    maxWidth: '60%',
+  },
+  error: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: Fixxer.color.danger,
+  },
   signout: { marginTop: 8 },
 });

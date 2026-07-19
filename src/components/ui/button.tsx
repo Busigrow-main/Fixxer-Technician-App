@@ -8,11 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { Icon } from './icon';
 import type { SymbolViewProps } from 'expo-symbols';
 
-type Variant = 'primary' | 'danger' | 'urgent' | 'outline' | 'ghost';
+type Variant = 'primary' | 'danger' | 'urgent' | 'outline' | 'ghost' | 'ink';
 
 interface ButtonProps {
   label: string;
@@ -27,10 +27,11 @@ interface ButtonProps {
 }
 
 const VARIANTS: Record<Variant, { bg: string; fg: string; border?: string }> = {
-  primary: { bg: Fixxer.color.ink, fg: Fixxer.color.onInk },
-  danger: { bg: Fixxer.color.brand, fg: Fixxer.color.onDanger },
-  urgent: { bg: Fixxer.color.secondaryUrgent, fg: '#ffffff' },
-  outline: { bg: 'transparent', fg: Fixxer.color.ink, border: Fixxer.color.ink },
+  primary: { bg: Fixxer.color.brand, fg: Fixxer.color.onBrand },
+  danger: { bg: Fixxer.color.danger, fg: Fixxer.color.onDanger },
+  urgent: { bg: Fixxer.color.secondary, fg: Fixxer.color.onSecondary },
+  ink: { bg: Fixxer.color.ink, fg: Fixxer.color.onInk },
+  outline: { bg: Fixxer.color.surface, fg: Fixxer.color.text, border: Fixxer.color.borderStrong },
   ghost: { bg: 'transparent', fg: Fixxer.color.textMuted },
 };
 
@@ -61,7 +62,7 @@ export function Button({
           backgroundColor: isDisabled ? Fixxer.color.surfaceSunken : palette.bg,
           borderColor: palette.border ?? 'transparent',
           borderWidth: palette.border ? 2 : 0,
-          transform: [{ translateY: pressed && !isDisabled ? 1 : 0 }],
+          transform: [{ scale: pressed && !isDisabled ? 0.97 : 1 }],
           opacity: pressed && !isDisabled ? 0.94 : 1,
         },
         style,
@@ -99,5 +100,10 @@ const styles = StyleSheet.create({
   },
   fullWidth: { alignSelf: 'stretch' },
   content: { flexDirection: 'row', alignItems: 'center', gap: Fixxer.space.sm },
-  label: { fontSize: 16, fontWeight: '800', letterSpacing: 0.5 },
+  label: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 15,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
 });

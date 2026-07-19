@@ -1,26 +1,30 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 
 interface WordmarkProps {
   size?: number;
-  color?: string;
   subtitle?: string;
   style?: StyleProp<ViewStyle>;
   align?: 'center' | 'left';
 }
 
-/** The FIXXER wordmark used across auth + onboarding headers. */
+/**
+ * Website lockup: “Fixx” in ink + red “er”.
+ * Uses Newsreader for brand presence, matching the consumer site.
+ */
 export function Wordmark({
   size = 30,
-  color = Fixxer.color.brand,
   subtitle,
   style,
   align = 'center',
 }: WordmarkProps) {
   return (
     <View style={[{ alignItems: align === 'center' ? 'center' : 'flex-start' }, style]}>
-      <Text style={[styles.word, { fontSize: size, color }]}>FIXXER</Text>
+      <Text style={[styles.word, { fontSize: size }]}>
+        <Text style={styles.fixx}>Fixx</Text>
+        <Text style={styles.er}>er</Text>
+      </Text>
       {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
     </View>
   );
@@ -28,14 +32,20 @@ export function Wordmark({
 
 const styles = StyleSheet.create({
   word: {
-    fontWeight: '900',
-    letterSpacing: 2,
+    fontFamily: FixxerFonts.headline.bold,
+    letterSpacing: -0.8,
+  },
+  fixx: {
+    color: Fixxer.color.text,
+  },
+  er: {
+    color: Fixxer.color.brand,
   },
   subtitle: {
-    marginTop: 4,
-    fontSize: 13,
-    fontWeight: '600',
-    letterSpacing: 1.5,
+    marginTop: 6,
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 11,
+    letterSpacing: 2,
     textTransform: 'uppercase',
     color: Fixxer.color.textMuted,
   },

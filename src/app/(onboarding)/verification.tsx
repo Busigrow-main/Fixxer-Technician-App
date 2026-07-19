@@ -2,16 +2,14 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ui';
-import { Fixxer } from '@/constants/theme';
+import { Button, Wordmark } from '@/components/ui';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
 import { ApiError } from '@/lib/api/client';
 import * as onboardingApi from '@/lib/api/onboarding';
 import * as verificationApi from '@/lib/api/verification';
 import { pickImage } from '@/lib/media';
 import { JOINING_FEE } from '@/constants/config';
-
-const B = Fixxer.bauhaus;
 
 const DOC_TYPES: { value: verificationApi.DocumentType; label: string }[] = [
   { value: 'AADHAAR', label: 'Aadhaar' },
@@ -42,7 +40,6 @@ export default function VerificationScreen() {
     setError(null);
     try {
       const order = await onboardingApi.createJoiningFeeOrder();
-      // Dev-only: self-confirm via the webhook since no gateway callback exists.
       await onboardingApi.confirmPaymentMock(String(order.orderId));
       await refreshOnboarding();
     } catch (err) {
@@ -71,22 +68,25 @@ export default function VerificationScreen() {
   return (
     <SafeAreaView style={styles.root} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.brand}>FIXXER</Text>
+        <Wordmark size={22} align="left" />
         <View style={styles.stepBadge}>
           <Text style={styles.stepText}>STEP 3 OF 3</Text>
         </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>GET{'\n'}VERIFIED</Text>
+        <Text style={styles.title}>
+          Get{'\n'}
+          <Text style={styles.titleAccent}>verified</Text>
+        </Text>
         <Text style={styles.lead}>
           Pay the one-time joining fee and verify your identity. Our team reviews
           your documents before activating your account.
         </Text>
+        <View style={styles.underline} />
 
         <Stepper feePaid={feePaid} underReview={underReview} idVerified={idVerified} />
 
-        {/* Step 1 — Joining fee */}
         <View style={styles.card}>
           <View style={styles.cardHead}>
             <Text style={styles.cardTitle}>Joining Fee</Text>
@@ -100,11 +100,14 @@ export default function VerificationScreen() {
               <Text style={styles.paidText}>✓ PAID</Text>
             </View>
           ) : (
-            <Button label={`Pay ₹${JOINING_FEE.toLocaleString('en-IN')}`} onPress={payFee} loading={busy} style={styles.blk} />
+            <Button
+              label={`Pay ₹${JOINING_FEE.toLocaleString('en-IN')}`}
+              onPress={payFee}
+              loading={busy}
+            />
           )}
         </View>
 
-        {/* Step 2 — ID verification */}
         {feePaid && !idVerified ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Identity Document</Text>
@@ -127,17 +130,15 @@ export default function VerificationScreen() {
               onPress={uploadId}
               loading={busy}
               disabled={docUploaded}
-              style={styles.blk}
             />
           </View>
         ) : null}
 
-        {/* Waiting / approved */}
         {underReview && !idVerified ? (
           <View style={[styles.card, styles.reviewCard]}>
-            <ActivityIndicator color={B.ink} />
+            <ActivityIndicator color={Fixxer.color.brand} />
             <Text style={styles.reviewTitle}>Under Review</Text>
-            <Text style={styles.cardBody}>
+            <Text style={[styles.cardBody, styles.reviewBody]}>
               Your documents are being verified. This usually takes a few hours. You
               will be activated automatically once approved.
             </Text>
@@ -187,66 +188,163 @@ function Stepper({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: B.paper },
+  root: { flex: 1, backgroundColor: Fixxer.color.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: Fixxer.layout.screenPadding,
     paddingVertical: 12,
   },
-  brand: { fontSize: 20, fontWeight: '900', letterSpacing: 1, color: B.ink },
-  stepBadge: { backgroundColor: B.yellow, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 4 },
-  stepText: { fontSize: 11, fontWeight: '800', color: B.ink, letterSpacing: 0.5 },
-  content: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },
-  title: { fontSize: 34, fontWeight: '900', color: B.ink, letterSpacing: -0.5, lineHeight: 38 },
-  lead: { fontSize: 15, lineHeight: 22, color: B.textMuted },
+  stepBadge: {
+    backgroundColor: Fixxer.color.brandTint,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: Fixxer.radius.pill,
+  },
+  stepText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 10,
+    color: Fixxer.color.brand,
+    letterSpacing: 1,
+  },
+  content: {
+    paddingHorizontal: Fixxer.layout.screenPadding,
+    paddingBottom: 20,
+    gap: 16,
+  },
+  title: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 34,
+    color: Fixxer.color.text,
+    letterSpacing: -0.6,
+    lineHeight: 40,
+  },
+  titleAccent: {
+    fontFamily: FixxerFonts.headline.boldItalic,
+    color: Fixxer.color.brand,
+  },
+  underline: {
+    width: 48,
+    height: 3,
+    borderRadius: Fixxer.radius.pill,
+    backgroundColor: Fixxer.color.brand,
+    marginTop: -8,
+  },
+  lead: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 15,
+    lineHeight: 22,
+    color: Fixxer.color.textMuted,
+  },
   stepper: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20 },
   stepperItem: { alignItems: 'center', gap: 6 },
   stepDot: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    borderWidth: 2,
-    borderColor: B.ink,
-    backgroundColor: B.surface,
+    borderWidth: 1.5,
+    borderColor: Fixxer.color.borderStrong,
+    backgroundColor: Fixxer.color.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepDotDone: { backgroundColor: B.yellow },
-  stepDotText: { fontWeight: '900', color: B.ink },
-  stepDotTextDone: { color: B.ink },
-  stepLabel: { fontSize: 12, fontWeight: '700', color: B.ink },
+  stepDotDone: {
+    backgroundColor: Fixxer.color.brand,
+    borderColor: Fixxer.color.brand,
+  },
+  stepDotText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.text,
+  },
+  stepDotTextDone: { color: Fixxer.color.onBrand },
+  stepLabel: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 12,
+    color: Fixxer.color.textMuted,
+  },
   card: {
-    borderWidth: 2,
-    borderColor: B.ink,
-    borderRadius: 4,
-    backgroundColor: B.surface,
+    borderWidth: 1,
+    borderColor: Fixxer.color.border,
+    borderRadius: Fixxer.radius.xl,
+    backgroundColor: Fixxer.color.surface,
     padding: 16,
     gap: 10,
   },
   cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cardTitle: { fontSize: 18, fontWeight: '900', color: B.ink },
-  amount: { fontSize: 20, fontWeight: '900', color: B.ink },
-  cardBody: { fontSize: 14, lineHeight: 20, color: B.textMuted },
-  blk: { backgroundColor: B.ink },
-  paidPill: { alignSelf: 'flex-start', backgroundColor: '#e3fcef', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-  paidText: { color: '#1d8127', fontWeight: '900', fontSize: 12, letterSpacing: 0.5 },
+  cardTitle: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 18,
+    color: Fixxer.color.text,
+  },
+  amount: {
+    fontFamily: FixxerFonts.body.extrabold,
+    fontSize: 20,
+    color: Fixxer.color.brand,
+  },
+  cardBody: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: Fixxer.color.textMuted,
+  },
+  paidPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: Fixxer.color.successBg,
+    borderRadius: Fixxer.radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  paidText: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.success,
+    fontSize: 12,
+    letterSpacing: 0.5,
+  },
   docRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   docChip: {
-    borderWidth: 2,
-    borderColor: B.ink,
-    borderRadius: 4,
+    borderWidth: 1.5,
+    borderColor: Fixxer.color.borderStrong,
+    borderRadius: Fixxer.radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: B.surface,
+    backgroundColor: Fixxer.color.surface,
   },
-  docChipActive: { backgroundColor: B.yellow },
-  docChipText: { fontWeight: '700', color: B.ink, fontSize: 13 },
-  docChipTextActive: { fontWeight: '900' },
-  reviewCard: { alignItems: 'center', gap: 12, backgroundColor: B.blueBg },
-  reviewTitle: { fontSize: 18, fontWeight: '900', color: B.ink },
-  error: { color: '#cc0000', fontWeight: '700', fontSize: 14 },
+  docChipActive: {
+    backgroundColor: Fixxer.color.brandTint,
+    borderColor: Fixxer.color.brand,
+  },
+  docChipText: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.text,
+    fontSize: 13,
+  },
+  docChipTextActive: {
+    fontFamily: FixxerFonts.body.extrabold,
+    color: Fixxer.color.brand,
+  },
+  reviewCard: {
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: Fixxer.color.brandTint,
+    borderColor: Fixxer.color.brand,
+  },
+  reviewTitle: {
+    fontFamily: FixxerFonts.headline.bold,
+    fontSize: 18,
+    color: Fixxer.color.text,
+  },
+  reviewBody: { textAlign: 'center' },
+  error: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.danger,
+    fontSize: 14,
+  },
   signout: { alignSelf: 'center', marginTop: 8 },
-  signoutText: { color: B.textMuted, fontWeight: '700', fontSize: 14, textDecorationLine: 'underline' },
+  signoutText: {
+    fontFamily: FixxerFonts.body.bold,
+    color: Fixxer.color.textMuted,
+    fontSize: 14,
+    textDecorationLine: 'underline',
+  },
 });

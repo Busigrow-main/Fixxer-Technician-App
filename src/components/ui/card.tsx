@@ -40,11 +40,11 @@ export function Card({ children, onPress, style, accent, active }: CardProps) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: Fixxer.color.surface,
-    borderRadius: Fixxer.radius.lg,
+    borderRadius: Fixxer.radius.xl,
     borderWidth: 1,
     borderColor: Fixxer.color.border,
     padding: Fixxer.space.lg,
   },
-  active: { borderWidth: 2, borderColor: Fixxer.color.info },
-  pressed: { opacity: 0.9, transform: [{ scale: 0.995 }] },
+  active: { borderWidth: 1.5, borderColor: Fixxer.color.brand },
+  pressed: { opacity: 0.92, transform: [{ scale: 0.98 }] },
 });

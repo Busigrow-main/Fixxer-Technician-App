@@ -4,7 +4,7 @@ import { useRouter, type Href } from 'expo-router';
 
 import { Button, TextField, Wordmark } from '@/components/ui';
 import { Card } from '@/components/ui/card';
-import { Fixxer } from '@/constants/theme';
+import { Fixxer, FixxerFonts } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
 import { ApiError } from '@/lib/api/client';
 
@@ -81,14 +81,16 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Fixxer.color.brandTint },
+  root: { flex: 1, backgroundColor: Fixxer.color.background },
   center: { flex: 1, justifyContent: 'center', paddingHorizontal: Fixxer.layout.screenPadding },
   card: { padding: Fixxer.space.xxl, gap: Fixxer.space.xxl, borderRadius: Fixxer.radius.xl },
   form: { gap: Fixxer.space.lg },
   footer: {
+    fontFamily: FixxerFonts.body.medium,
     textAlign: 'center',
     color: Fixxer.color.textFaint,
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 12,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
   },
 });
