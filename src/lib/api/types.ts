@@ -159,6 +159,9 @@ export interface InvoiceData {
   labourCharge?: number;
   partsCharge?: number;
   totalAmount?: number;
+  serviceTotal?: number;
+  partsTotal?: number;
+  additionalCharges?: { label: string; amount: number }[];
 }
 
 /** A booking as returned by GET /v1/jobs/:id (detail, formatted). */
@@ -177,6 +180,98 @@ export interface JobDetail extends Job {
   customerSignatureUrl?: string;
   paymentStatus?: string;
   jobClosed?: boolean;
+  productDetails?: ProductDetails;
+  jobDetails?: JobDetailsFields;
+  jobSheetRevision?: number;
+}
+
+export interface ProductDetails {
+  brand?: string;
+  modelNumber?: string;
+  serialNumber?: string;
+}
+
+export interface JobDetailsFields {
+  diagnosis?: string;
+  workDone?: string;
+  recommendations?: string;
+  warrantyPeriod?: string;
+  asset?: string;
+  warrantyCode?: string;
+  warrantyDesc?: string;
+  assetSaleDate?: string;
+  assetExpiryDate?: string;
+  contractCode?: string;
+  contractDesc?: string;
+  contractStartDate?: string;
+  contractExpiryDate?: string;
+  visitCategory?: string;
+  invoiceNumber?: string;
+}
+
+export interface SparePartUsageLine {
+  _id: string;
+  visitId?: string;
+  isThirdParty: boolean;
+  sourcedBy?: 'INVENTORY' | 'SELF';
+  sparePartId?: string | { _id: string; name?: string; price?: number };
+  quantity?: number;
+  partName?: string;
+  cost?: number;
+  vendor?: string;
+  warrantyInfo?: string;
+  platformFeeAmount?: number;
+  platformFeeApplied?: boolean;
+  serialNumber?: string;
+  installedAt?: string;
+  warrantyMonths?: number;
+}
+
+export interface JobVisit {
+  _id: string;
+  bookingId?: string;
+  visitOrder?: number;
+  jobDescription?: string;
+  timeIn?: string;
+  timeOut?: string;
+  scheduledDate?: string;
+  status?: string;
+  partsUsed?: SparePartUsageLine[];
+}
+
+export interface JobSheet {
+  jobId: string;
+  status: JobStatus;
+  assignmentStatus?: string;
+  isBilled?: boolean;
+  jobClosed?: boolean;
+  jobSheetRevision: number;
+  jobSheetUpdatedAt?: string;
+  jobSheetUpdatedBy?: string;
+  productDetails: ProductDetails;
+  jobDetails: JobDetailsFields;
+  invoiceData: InvoiceData;
+  completionData?: JobDetail['completionData'];
+  visits: JobVisit[];
+  selfPartFeePreview: {
+    feePerLine: number;
+    selfPartCount: number;
+    totalFee: number;
+  };
+  editable: boolean;
+}
+
+export interface SparePartInventoryItem {
+  _id: string;
+  sku?: string;
+  name: string;
+  price: number;
+  stock: number;
+  partNumber?: string;
+  partCategory?: string;
+  brandSlug?: string;
+  applianceTypeSlug?: string;
+  warrantyMonths?: number | null;
 }
 
 export interface Earning {
@@ -184,7 +279,7 @@ export interface Earning {
   technicianId: string;
   bookingId?: string;
   amount: number;
-  type: 'LABOUR' | 'PARTS' | 'BONUS' | 'JOINING_FEE_REFUND';
+  type: 'LABOUR' | 'PARTS' | 'BONUS' | 'JOINING_FEE_REFUND' | 'SELF_PART_FEE';
   paymentMethod?: string;
   description?: string;
   earnedAt: string;

@@ -183,22 +183,24 @@ export default function JobDetailsScreen() {
           />
         );
       case 'EN_ROUTE':
-        return (
-          <Button
-            label="Start Job"
-            variant="urgent"
-            loading={acting}
-            onPress={() => run(() => jobsApi.updateStatus(id, 'IN_PROGRESS'))}
-          />
-        );
       case 'IN_PROGRESS':
         return (
-          <Button
-            label="Continue to Diagnosis"
-            icon="arrow.right"
-            iconFallback="→"
-            onPress={() => router.push(`/job/${id}/diagnosis` as Href)}
-          />
+          <View style={styles.footerCol}>
+            {job.status === 'EN_ROUTE' ? (
+              <Button
+                label="Start Job"
+                variant="urgent"
+                loading={acting}
+                onPress={() => run(() => jobsApi.updateStatus(id, 'IN_PROGRESS'))}
+              />
+            ) : null}
+            <Button
+              label="Continue to Job Sheet"
+              icon="arrow.right"
+              iconFallback="→"
+              onPress={() => router.push(`/job/${id}/diagnosis` as Href)}
+            />
+          </View>
         );
       case 'COMPLETED':
         return (
@@ -281,6 +283,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   footerRow: { flexDirection: 'row', gap: 12 },
+  footerCol: { gap: 10 },
   flex1: { flex: 1 },
   doneRow: { alignItems: 'center', paddingVertical: 8 },
   doneText: {

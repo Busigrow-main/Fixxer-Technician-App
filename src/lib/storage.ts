@@ -53,4 +53,5 @@ export const StorageKeys = {
   accessToken: 'fixxer.accessToken',
   refreshToken: 'fixxer.refreshToken',
   user: 'fixxer.user',
+  jobSheetDraft: (jobId: string) => `fixxer.jobSheetDraft.${jobId}`,
 } as const;

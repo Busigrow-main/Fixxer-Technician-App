@@ -16,7 +16,7 @@ export default function JobLayout() {
         contentStyle: { backgroundColor: Fixxer.color.background },
       }}>
       <Stack.Screen name="[id]/index" options={{ title: 'Job Details' }} />
-      <Stack.Screen name="[id]/diagnosis" options={{ title: 'Diagnosis & Invoice' }} />
+      <Stack.Screen name="[id]/diagnosis" options={{ title: 'Job Sheet' }} />
       <Stack.Screen name="[id]/payment" options={{ title: 'Payment' }} />
     </Stack>
   );

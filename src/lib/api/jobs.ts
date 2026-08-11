@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { Job, JobDetail } from './types';
+import type { Job, JobDetail, JobSheet, SparePartInventoryItem } from './types';
 
 export type JobFilter = 'ASSIGNED' | 'COMPLETED' | 'CANCELLED' | 'TODAY';
 
@@ -84,4 +84,74 @@ export function collectPayment(jobId: string, method: 'CASH' | 'UPI' | 'CARD') {
 /** POST /v1/jobs/:id/close */
 export function closeJob(jobId: string) {
   return api.post<JobDetail>(`/v1/jobs/${jobId}/close`);
+}
+
+/** GET /v1/jobs/:id/job-sheet */
+export function getJobSheet(jobId: string) {
+  return api.get<JobSheet>(`/v1/jobs/${jobId}/job-sheet`);
+}
+
+export interface JobSheetSavePayload {
+  productDetails?: {
+    brand?: string;
+    modelNumber?: string;
+    serialNumber?: string;
+  };
+  jobDetails?: Record<string, string>;
+  invoice?: {
+    serviceTotal?: number;
+    additionalCharges?: { label: string; amount: number }[];
+  };
+  expectedRevision?: number;
+  images?: string[];
+  remarks?: string;
+}
+
+/** PUT /v1/jobs/:id/job-sheet */
+export function saveJobSheet(jobId: string, payload: JobSheetSavePayload) {
+  return api.put<JobSheet>(`/v1/jobs/${jobId}/job-sheet`, payload);
+}
+
+/** POST /v1/jobs/:id/visits */
+export function addVisit(
+  jobId: string,
+  body: {
+    visitId?: string;
+    jobDescription?: string;
+    timeIn?: string;
+    timeOut?: string;
+    scheduledDate?: string;
+  },
+) {
+  return api.post(`/v1/jobs/${jobId}/visits`, body);
+}
+
+export interface AddPartPayload {
+  isThirdParty: boolean;
+  sparePartId?: string;
+  quantity?: number;
+  partName?: string;
+  cost?: number;
+  vendor?: string;
+  warrantyInfo?: string;
+  serialNumber?: string;
+  installedAt?: string;
+  warrantyMonths?: number;
+}
+
+/** POST /v1/jobs/:id/visits/:visitId/parts */
+export function addPart(jobId: string, visitId: string, payload: AddPartPayload) {
+  return api.post(`/v1/jobs/${jobId}/visits/${visitId}/parts`, payload);
+}
+
+/** DELETE /v1/jobs/:id/visits/:visitId/parts/:usageId */
+export function removePart(jobId: string, visitId: string, usageId: string) {
+  return api.delete(`/v1/jobs/${jobId}/visits/${visitId}/parts/${usageId}`);
+}
+
+/** GET /v1/spare-parts — inventory with stock > 0 */
+export function searchSpareParts(q?: string, limit = 40) {
+  return api.get<{ data: SparePartInventoryItem[]; total: number }>('/v1/spare-parts', {
+    query: { q, limit },
+  });
 }

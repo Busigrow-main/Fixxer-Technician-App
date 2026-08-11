@@ -208,6 +208,10 @@ class ApiClient {
   put<T>(path: string, body?: unknown, options?: Omit<RequestOptions, 'method'>) {
     return this.request<T>(path, { ...options, method: 'PUT', body });
   }
+
+  delete<T>(path: string, options?: Omit<RequestOptions, 'method' | 'body'>) {
+    return this.request<T>(path, { ...options, method: 'DELETE' });
+  }
 }
 
 function formatMessage(message?: string | string[]): string {
