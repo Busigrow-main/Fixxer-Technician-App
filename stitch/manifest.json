@@ -1,0 +1,94 @@
+{
+  "projectId": "8535324074505786167",
+  "projectTitle": "Fixxer Technician App UI Flow",
+  "fetchedAt": "2026-07-12T06:34:53.516Z",
+  "designSystem": {
+    "note": "Design system asset ID is a Stitch asset stub; tokens saved from project.designTheme",
+    "assetStubId": "asset-stub-assets_b329426475ad4d9f9c54f7a1e00c6f02",
+    "designMdPath": "DESIGN.md",
+    "metadataPath": "screens/design-system/metadata.json",
+    "thumbnailPath": "screens/design-system/thumbnail.png"
+  },
+  "screens": [
+    {
+      "slug": "login-premium-red",
+      "screenId": "476623f5a85549e4af56ff26fae4dda2",
+      "title": "Login - Premium Red",
+      "width": "780",
+      "height": "1768",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/login-premium-red/screen.html",
+      "imagePath": "screens/login-premium-red/screenshot.png"
+    },
+    {
+      "slug": "job-details-premium-red",
+      "screenId": "8f1206e90dc9427db9029459617f0474",
+      "title": "Job Details - Premium Red",
+      "width": "780",
+      "height": "4518",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/job-details-premium-red/screen.html",
+      "imagePath": "screens/job-details-premium-red/screenshot.png"
+    },
+    {
+      "slug": "diagnosis-premium-red",
+      "screenId": "e9b6ecfa2f9f47e6bf2f7ae48b1d3a25",
+      "title": "Diagnosis - Premium Red",
+      "width": "780",
+      "height": "4648",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/diagnosis-premium-red/screen.html",
+      "imagePath": "screens/diagnosis-premium-red/screenshot.png"
+    },
+    {
+      "slug": "payment-premium-red",
+      "screenId": "9bd09d6704264027b2ab9b62dbf28207",
+      "title": "Payment - Premium Red",
+      "width": "780",
+      "height": "4418",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/payment-premium-red/screen.html",
+      "imagePath": "screens/payment-premium-red/screenshot.png"
+    },
+    {
+      "slug": "todays-schedule-premium-red",
+      "screenId": "5c92fab6770e4b708fa0ea8686579d5d",
+      "title": "Today's Schedule - Premium Red",
+      "width": "780",
+      "height": "3764",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/todays-schedule-premium-red/screen.html",
+      "imagePath": "screens/todays-schedule-premium-red/screenshot.png"
+    },
+    {
+      "slug": "login-bauhaus",
+      "screenId": "0152e8f89bb541619792f1380f67cd5f",
+      "title": "Login - Bauhaus Style",
+      "width": "780",
+      "height": "1768",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/login-bauhaus/screen.html",
+      "imagePath": "screens/login-bauhaus/screenshot.png"
+    },
+    {
+      "slug": "profile-setup-bauhaus",
+      "screenId": "10538ec39f5e4fc2866df166e6fb52b0",
+      "title": "Profile Setup - Bauhaus Style",
+      "width": "780",
+      "height": "4134",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/profile-setup-bauhaus/screen.html",
+      "imagePath": "screens/profile-setup-bauhaus/screenshot.png"
+    },
+    {
+      "slug": "permissions-bauhaus",
+      "screenId": "bb62746389d94531a01c067d5d0315ff",
+      "title": "Permissions - Bauhaus Style",
+      "width": "780",
+      "height": "2962",
+      "deviceType": "MOBILE",
+      "htmlPath": "screens/permissions-bauhaus/screen.html",
+      "imagePath": "screens/permissions-bauhaus/screenshot.png"
+    }
+  ]
+}

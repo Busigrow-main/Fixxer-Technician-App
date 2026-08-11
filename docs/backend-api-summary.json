@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "title": "Fixxer Technician Platform API Summary",
+    "source": "fixxer-backend/src/technician-platform/",
+    "auditedAt": "2026-07-12",
+    "baseUrlPattern": "{API_BASE_URL}/v1",
+    "legacyPrefix": "api/v1",
+    "defaultPort": 3000,
+    "portFallback": 8080
+  },
+  "auth": {
+    "type": "phone-otp-jwt",
+    "accessTokenHeader": "Authorization: Bearer <accessToken>",
+    "accessTokenTtl": "15m",
+    "refreshTokenTtl": "30d",
+    "flow": [
+      "POST /v1/auth/send-otp",
+      "POST /v1/auth/verify-otp",
+      "Use Bearer token on protected routes",
+      "POST /v1/auth/refresh to rotate tokens",
+      "POST /v1/auth/logout to revoke refresh token"
+    ]
+  },
+  "guards": {
+    "jwt": {
+      "guard": "AuthGuard('jwt')",
+      "populates": "request.user",
+      "fields": ["userId", "phone", "role"]
+    },
+    "technician": {
+      "guard": "TechnicianGuard",
+      "requires": "user.role === TECHNICIAN",
+      "populates": "request.technician"
+    },
+    "activeTechnician": {
+      "decorator": "RequireActiveTechnician()",
+      "requires": ["technician.isActive", "technician.idVerified"]
+    },
+    "admin": {
+      "guard": "RolesGuard",
+      "decorator": "@Roles('ADMIN')",
+      "requires": "user.role === ADMIN"
+    }
+  },
+  "envVars": {
+    "mobile": [
+      {
+        "name": "EXPO_PUBLIC_API_BASE_URL",
+        "required": true,
+        "example": "http://localhost:3000",
+        "description": "Backend base URL without trailing slash"
+      }
+    ],
+    "backend": [
+      { "name": "PORT", "default": "8080", "envFileDefault": "3000" },
+      { "name": "NODE_ENV", "impact": "Returns devOtp in non-production for OTP endpoints" },
+      { "name": "JWT_SECRET", "default": "fallback_secret_key", "requiredInProduction": true },
+      { "name": "JWT_ACCESS_EXPIRES_IN", "default": "15m" },
+      { "name": "JWT_REFRESH_EXPIRES_IN", "default": "30d" },
+      { "name": "PAYMENT_GATEWAY", "default": "RAZORPAY", "enum": ["RAZORPAY", "PHONEPE", "CASHFREE"] },
+      { "name": "RAZORPAY_KEY_ID", "default": "rzp_test" },
+      { "name": "MONGO_URI", "default": "mongodb://localhost:27017/fixxer" }
+    ]
+  },
+  "constants": {
+    "JOINING_FEE_AMOUNT": 2400,
+    "ONBOARDING_CALL_COST": 800,
+    "JOB_STATUS_FLOW": ["ASSIGNED", "EN_ROUTE", "IN_PROGRESS", "COMPLETED", "PAYMENT_COLLECTED"],
+    "ONBOARDING_EVENTS": [
+      "OTP_SENT",
+      "OTP_VERIFIED",
+      "PROFILE_STARTED",
+      "PROFILE_COMPLETED",
+      "JOINING_FEE_INITIATED",
+      "JOINING_FEE_SUCCESS",
+      "ID_REQUESTED",
+      "ID_UPLOADED",
+      "ID_VERIFIED",
+      "ONBOARDING_COMPLETED"
+    ]
+  },
+  "onboardingStateMachine": {
+    "steps": [
+      { "step": 1, "condition": "!profileCompleted", "action": "POST /v1/onboarding/profile" },
+      { "step": 2, "condition": "serviceCategories.length === 0", "action": "POST /v1/onboarding/service-categories" },
+      { "step": 3, "condition": "!joiningFeePaid", "action": "POST /v1/onboarding/pay-joining-fee + webhook" },
+      { "step": 4, "condition": "!idVerified", "action": "POST /v1/verification/upload-document + admin approval" },
+      { "step": 5, "condition": "all complete", "action": "onboarding done" }
+    ],
+    "technicianFields": {
+      "onboardingStatus": ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "APPROVED", "REJECTED", "COMPLETED"],
+      "verificationStatus": ["NOT_REQUESTED", "REQUESTED", "PENDING", "VERIFIED", "REJECTED"]
+    }
+  },
+  "jobStatusFlow": {
+    "assignment": {
+      "PENDING_ACCEPTANCE": { "transitions": ["ACCEPTED", "DECLINED"] },
+      "ACCEPTED": { "bookingStatus": "ASSIGNED" },
+      "DECLINED": { "bookingStatus": "CONFIRMED", "technicianId": null }
+    },
+    "statusSequence": ["ASSIGNED", "EN_ROUTE", "IN_PROGRESS", "COMPLETED", "PAYMENT_COLLECTED"],
+    "completionSubFlow": [
+      "POST /v1/jobs/:jobId/generate-otp",
+      "POST /v1/jobs/:jobId/verify-otp",
+      "POST /v1/jobs/:jobId/customer-signature",
+      "POST /v1/jobs/:jobId/completion",
+      "POST /v1/jobs/:jobId/payment",
+      "POST /v1/jobs/:jobId/close"
+    ]
+  },
+  "modules": [
+    {
+      "id": "auth",
+      "name": "Technician Auth",
+      "controller": "TechnicianAuthController",
+      "prefix": "v1/auth",
+      "registered": true,
+      "overallStatus": "partial",
+      "notes": "OTP SMS not integrated; devOtp returned in development",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/auth/send-otp",
+          "auth": "public",
+          "status": "partial",
+          "requestBody": { "phone": "string" },
+          "response": { "sent": "boolean", "devOtp": "string?" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/auth/verify-otp",
+          "auth": "public",
+          "status": "complete",
+          "requestBody": { "phone": "string", "otp": "string" },
+          "response": { "accessToken": "string", "refreshToken": "string", "user": "object", "isNew": "boolean" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/auth/refresh",
+          "auth": "public",
+          "status": "complete",
+          "requestBody": { "refreshToken": "string" },
+          "response": { "accessToken": "string", "refreshToken": "string" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/auth/logout",
+          "auth": "public",
+          "status": "complete",
+          "requestBody": { "refreshToken": "string" }
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Technician Onboarding",
+      "controller": "TechnicianOnboardingController",
+      "prefix": "v1/onboarding",
+      "registered": true,
+      "overallStatus": "partial",
+      "notes": "Payment gateway stubbed; webhook has no signature verification",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/onboarding/status",
+          "auth": "jwt+technician",
+          "status": "complete"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/onboarding/progress",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "response": { "percent": "number", "step": "number", "completed": "boolean" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/check-pincode",
+          "auth": "public",
+          "status": "complete",
+          "requestBody": { "pincode": "string" },
+          "response": { "allowed": "boolean", "city": "string?" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/profile",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": {
+            "name": "string",
+            "address": "string",
+            "city": "string",
+            "pincode": "string",
+            "experience": "number",
+            "aadhaarNumber": "string",
+            "panNumber": "string",
+            "serviceCategories": "string[]?",
+            "categories": "string[]?"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/service-categories",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": { "categories": "string[]" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/pay-joining-fee",
+          "auth": "jwt+technician",
+          "status": "stubbed",
+          "response": { "orderId": "string", "amount": 2400, "gateway": "string", "gatewayOrder": "object" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/payment/webhook",
+          "auth": "public",
+          "status": "partial",
+          "requestBody": { "orderId": "string?", "gatewayOrderId": "string?", "status": "string?", "event": "string?" },
+          "securityIssue": "No signature verification"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/onboarding/events",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": { "event": "string", "step": "number?", "metadata": "object?" }
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "name": "Technician Verification",
+      "controller": "TechnicianVerificationController",
+      "prefix": "v1/verification",
+      "registered": true,
+      "overallStatus": "complete",
+      "notes": "Expects pre-uploaded fileUrl; no multipart upload endpoint",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/verification/upload-document",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": {
+            "documentType": "AADHAAR | PAN | DRIVING_LICENSE",
+            "fileUrl": "string"
+          },
+          "response": { "status": "PENDING", "documentId": "string" }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/verification/status",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "response": { "status": "string", "documents": "array" }
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Technician Dashboard",
+      "controller": "TechnicianDashboardController",
+      "prefix": "v1/dashboard",
+      "registered": true,
+      "overallStatus": "complete",
+      "notes": "rating hardcoded to 0",
+      "requiresActive": true,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/dashboard",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "response": {
+            "todaysJobs": "number",
+            "earnings": "number",
+            "completedJobs": "number",
+            "pendingJobs": "number",
+            "rating": 0,
+            "completionRate": "number"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/dashboard/stats",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "response": { "statusBreakdown": "array", "weeklyEarnings": "number" }
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Technician Jobs",
+      "controller": "TechnicianJobsController",
+      "prefix": "v1/jobs",
+      "registered": true,
+      "overallStatus": "partial",
+      "notes": "Job OTP SMS not integrated; includes completion endpoints via JobCompletionService",
+      "requiresActive": true,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/jobs",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "queryParams": { "filter": "ASSIGNED | COMPLETED | CANCELLED | TODAY" }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/jobs/:jobId",
+          "auth": "jwt+activeTechnician",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/accept",
+          "auth": "jwt+activeTechnician",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/reject",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "reason": "string" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/status",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "status": "string" },
+          "enforces": "JOB_STATUS_FLOW sequential transitions"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/arrival",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "lat": "number", "lng": "number" },
+          "setsStatus": "EN_ROUTE"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/generate-otp",
+          "auth": "jwt+activeTechnician",
+          "status": "partial",
+          "response": { "sent": "boolean", "devOtp": "string?" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/verify-otp",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "otp": "string" },
+          "setsStatus": "COMPLETED"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/customer-signature",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "signatureUrl": "string" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/completion",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": {
+            "labourCharge": "number",
+            "partsCharge": "number",
+            "remarks": "string",
+            "images": "string[]"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/payment",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requestBody": { "method": "CASH | UPI | CARD" },
+          "setsStatus": "PAYMENT_COLLECTED",
+          "sideEffect": "Creates earning record"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/jobs/:jobId/close",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "requires": ["otpVerified OR customerSignatureUrl", "paymentStatus PAID_*"]
+        }
+      ]
+    },
+    {
+      "id": "job-completion-dead",
+      "name": "Job Completion (Dead Controller)",
+      "controller": "JobCompletionController",
+      "prefix": "v1/jobs",
+      "registered": false,
+      "overallStatus": "dead",
+      "notes": "Controller file exists but is NOT in TechnicianPlatformModule.controllers. Endpoints duplicated in TechnicianJobsController.",
+      "endpoints": [
+        { "method": "POST", "path": "/v1/jobs/:jobId/generate-otp", "status": "dead" },
+        { "method": "POST", "path": "/v1/jobs/:jobId/verify-otp", "status": "dead" },
+        { "method": "POST", "path": "/v1/jobs/:jobId/customer-signature", "status": "dead" },
+        { "method": "POST", "path": "/v1/jobs/:jobId/completion", "status": "dead" },
+        { "method": "POST", "path": "/v1/jobs/:jobId/payment", "status": "dead" },
+        { "method": "POST", "path": "/v1/jobs/:jobId/close", "status": "dead" }
+      ],
+      "service": {
+        "name": "JobCompletionService",
+        "registered": true,
+        "status": "complete",
+        "usedBy": "TechnicianJobsController"
+      }
+    },
+    {
+      "id": "earnings",
+      "name": "Technician Earnings",
+      "controller": "EarningsController",
+      "prefix": "v1/earnings",
+      "registered": true,
+      "overallStatus": "complete",
+      "requiresActive": true,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/earnings",
+          "auth": "jwt+activeTechnician",
+          "status": "complete",
+          "queryParams": { "period": "daily | weekly | monthly" },
+          "response": { "period": "string", "total": "number", "transactions": "number" }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/earnings/history",
+          "auth": "jwt+activeTechnician",
+          "status": "complete"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/earnings/:id",
+          "auth": "jwt+activeTechnician",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "name": "Technician Notifications",
+      "controller": "NotificationsController",
+      "prefix": "v1/notifications",
+      "registered": true,
+      "overallStatus": "partial",
+      "notes": "In-app DB notifications only; push/SMS stubbed in NotificationDispatchService",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/notifications",
+          "auth": "jwt+technician",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/notifications/read",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": { "notificationIds": "string[]?" }
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Technician Profile",
+      "controller": "TechnicianProfileController",
+      "prefix": "v1/profile",
+      "registered": true,
+      "overallStatus": "complete",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/profile",
+          "auth": "jwt+technician",
+          "status": "complete"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/profile",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": {
+            "name": "string?",
+            "address": "string?",
+            "city": "string?",
+            "profilePhotoUrl": "string?",
+            "bankDetails": "object?",
+            "upiId": "string?",
+            "email": "string?"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/profile/profile-picture",
+          "auth": "jwt+technician",
+          "status": "complete",
+          "requestBody": { "photoUrl": "string" }
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Technician Platform Admin",
+      "controller": "TechnicianPlatformAdminController",
+      "prefix": "v1/admin",
+      "registered": true,
+      "overallStatus": "complete",
+      "notes": "Overlaps with legacy api/v1/admin/technicians (TechniciansController)",
+      "requiresRole": "ADMIN",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/admin/technicians",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "queryParams": { "status": "PENDING | VERIFIED | ACTIVE | INACTIVE", "city": "string?", "pincode": "string?" }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/admin/technicians/:id",
+          "auth": "jwt+admin",
+          "status": "complete"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/admin/technicians/:id",
+          "auth": "jwt+admin",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/technicians/:id/activate",
+          "auth": "jwt+admin",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/technicians/:id/deactivate",
+          "auth": "jwt+admin",
+          "status": "complete"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/technicians/:id/assign-job",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "requestBody": { "bookingId": "string" },
+          "sideEffect": "Sends NEW_JOB notification"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/verification/request/:technicianId",
+          "auth": "jwt+admin",
+          "status": "complete"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/admin/verifications",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "queryParams": { "status": "string?" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/verification/approve/:id",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "sideEffect": "May set idVerified, isActive, onboardingStatus COMPLETED"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/verification/reject/:id",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "requestBody": { "reason": "string" }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/admin/onboarding-call",
+          "auth": "jwt+admin",
+          "status": "complete",
+          "requestBody": {
+            "technicianId": "string",
+            "duration": "number",
+            "outcome": "string",
+            "notes": "string?"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/admin/onboarding-analytics",
+          "auth": "jwt+admin",
+          "status": "complete"
+        }
+      ]
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "path-prefix-inconsistency",
+      "severity": "high",
+      "description": "Technician platform uses v1/ prefix; rest of backend uses api/v1/. Mobile must use /v1/ for technician endpoints."
+    },
+    {
+      "id": "dead-job-completion-controller",
+      "severity": "low",
+      "description": "JobCompletionController exists but is not registered in TechnicianPlatformModule. Service is used via TechnicianJobsController."
+    },
+    {
+      "id": "mocked-payments",
+      "severity": "high",
+      "description": "Joining fee gateway payload is fabricated. No real Razorpay/PhonePe/Cashfree integration. Webhook has no signature verification."
+    },
+    {
+      "id": "otp-sms-not-integrated",
+      "severity": "high",
+      "description": "Auth OTP and job completion OTP are not sent via SMS. devOtp returned in development only."
+    },
+    {
+      "id": "job-status-flow-inconsistency",
+      "severity": "medium",
+      "description": "arrival, verify-otp, and payment endpoints set status directly, bypassing sequential updateStatus checks."
+    },
+    {
+      "id": "duplicate-admin-apis",
+      "severity": "medium",
+      "description": "Legacy api/v1/admin/technicians coexists with v1/admin/technicians with different route shapes."
+    },
+    {
+      "id": "no-file-upload",
+      "severity": "medium",
+      "description": "Verification and profile picture require pre-uploaded URLs. No multipart upload in technician-platform."
+    },
+    {
+      "id": "jwt-ttl-mismatch",
+      "severity": "low",
+      "description": "AuthModule JwtModule registers 7d but TokenService uses JWT_ACCESS_EXPIRES_IN default 15m."
+    },
+    {
+      "id": "isactive-schema-default",
+      "severity": "low",
+      "description": "Technician schema defaults isActive true but auth creates with isActive false."
+    },
+    {
+      "id": "dashboard-rating-stub",
+      "severity": "low",
+      "description": "Dashboard rating field is hardcoded to 0."
+    }
+  ],
+  "endpointCount": {
+    "total": 47,
+    "byStatus": {
+      "complete": 36,
+      "partial": 5,
+      "stubbed": 1,
+      "dead": 6
+    },
+    "byAuth": {
+      "public": 6,
+      "jwt+technician": 12,
+      "jwt+activeTechnician": 17,
+      "jwt+admin": 12
+    }
+  }
+}

@@ -1,0 +1,15 @@
+:root {
+  --font-headline: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-label: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+
+  --color-primary: #c8102e;
+  --color-primary-container: #fde7e9;
+  --color-secondary: #d48f0e;
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-on-surface: #1a1a1c;
+  --color-on-surface-variant: #64646b;
+}

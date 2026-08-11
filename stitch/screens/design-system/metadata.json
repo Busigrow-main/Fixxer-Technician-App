@@ -1,0 +1,112 @@
+{
+  "bodyFont": "INTER",
+  "bodyFontFamily": "Inter",
+  "colorMode": "LIGHT",
+  "colorVariant": "FIDELITY",
+  "customColor": "#0052cc",
+  "designMd": "---\nname: Fixxer Service Core\ncolors:\n  surface: '#faf8ff'\n  surface-dim: '#d9d9e4'\n  surface-bright: '#faf8ff'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f3f3fd'\n  surface-container: '#ededf8'\n  surface-container-high: '#e7e7f2'\n  surface-container-highest: '#e1e2ec'\n  on-surface: '#191b23'\n  on-surface-variant: '#434654'\n  inverse-surface: '#2e3038'\n  inverse-on-surface: '#f0f0fb'\n  outline: '#737685'\n  outline-variant: '#c3c6d6'\n  surface-tint: '#0c56d0'\n  primary: '#003d9b'\n  on-primary: '#ffffff'\n  primary-container: '#0052cc'\n  on-primary-container: '#c4d2ff'\n  inverse-primary: '#b2c5ff'\n  secondary: '#994700'\n  on-secondary: '#ffffff'\n  secondary-container: '#fb7800'\n  on-secondary-container: '#592600'\n  tertiary: '#7b2600'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#a33500'\n  on-tertiary-container: '#ffc6b2'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#dae2ff'\n  primary-fixed-dim: '#b2c5ff'\n  on-primary-fixed: '#001848'\n  on-primary-fixed-variant: '#0040a2'\n  secondary-fixed: '#ffdbc8'\n  secondary-fixed-dim: '#ffb68b'\n  on-secondary-fixed: '#321200'\n  on-secondary-fixed-variant: '#753400'\n  tertiary-fixed: '#ffdbcf'\n  tertiary-fixed-dim: '#ffb59b'\n  on-tertiary-fixed: '#380d00'\n  on-tertiary-fixed-variant: '#812800'\n  background: '#faf8ff'\n  on-background: '#191b23'\n  surface-variant: '#e1e2ec'\ntypography:\n  headline-lg:\n    fontFamily: Inter\n    fontSize: 24px\n    fontWeight: '700'\n    lineHeight: 32px\n  headline-md:\n    fontFamily: Inter\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-lg:\n    fontFamily: Inter\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 26px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-bold:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '700'\n    lineHeight: 20px\n    letterSpacing: 0.5px\n  status-pill:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '800'\n    lineHeight: 16px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 8px\n  touch-target-min: 56px\n  gutter: 16px\n  margin-mobile: 20px\n  stack-gap: 12px\n---\n\n## Brand & Style\nThe design system is engineered for high-utility field service environments where speed, clarity, and reliability are paramount. The brand personality is \"The Expert Next Door\"—authoritative yet accessible. \n\nThe aesthetic blends **Modern Corporate** reliability with **Tactile** functional elements. It prioritizes \"tappability\" and glanceable information architecture to support technicians working in various lighting conditions and physical constraints. The visual language uses high-contrast boundaries and clear signposting to ensure the UI never slows down the service delivery process.\n\n## Colors\nThe palette is rooted in \"Safety Blue\" to establish institutional trust. \"Service Orange\" is reserved for critical calls-to-action and urgent notifications.\n\n- **Primary (Safety Blue):** Used for navigation, primary branding, and standard \"In-Progress\" states.\n- **Secondary (Service Orange):** Used for high-visibility alerts or primary action buttons when time-sensitivity is involved.\n- **AMC/Warranty (Amber):** A dedicated status color (#FFB800) used specifically to theme jobs with non-standard pricing logic. When an AMC job is active, the card border or a prominent header badge adopts this color to prevent billing errors.\n- **Neutral:** A deep navy-grey is used for text to ensure maximum contrast against white backgrounds, surpassing standard accessibility requirements.\n\n## Typography\nThe design system utilizes **Inter** for its exceptional legibility and neutral, systematic tone. To accommodate technicians in the field, the scale is shifted larger than standard consumer apps.\n\n- **Scale:** Minimum body text is 16px to ensure readability at arm's length or in vibrating environments (e.g., in a van).\n- **Hierarchy:** Heavy font weights (600+) are used for data points like Job IDs, Customer Names, and Addresses.\n- **Labels:** Small labels use increased letter spacing and uppercase styling to distinguish metadata from user-generated content.\n\n## Layout & Spacing\nThis is a **mobile-first, fluid-width** system. Layouts rely on a single-column stack for job details to minimize cognitive load.\n\n- **Touch Targets:** All interactive elements (buttons, inputs, toggles) must maintain a minimum height of 56px to accommodate gloved hands or rapid movement.\n- **Rhythm:** An 8px linear scale is used. Components are separated by 12px (stack-gap) to maintain distinct visual groups.\n- **Safe Zones:** A 20px horizontal margin is enforced on all mobile screens to prevent accidental taps near the bezel.\n\n## Elevation & Depth\nThe design system uses **Tonal Layers** and **Low-Contrast Outlines** rather than heavy shadows to maintain a clean, \"digital tool\" feel.\n\n- **Level 0 (Surface):** The main background uses a very light grey (#F4F5F7) to reduce glare.\n- **Level 1 (Cards):** Job cards use a white background with a 1px solid border (#DFE1E6). \n- **Level 2 (Active/AMC):** Active jobs or AMC alerts use a thicker 2px colored border (Safety Blue or Amber) to \"pop\" from the list without needing heavy drop shadows.\n- **Interactive:** Buttons use a subtle 2px bottom-offset \"press\" effect to provide tactile feedback upon tapping.\n\n## Shapes\nThe shape language is **Rounded (0.5rem / 8px)**. This radius is applied to cards, input fields, and buttons to create a friendly, modern feel that still looks organized and \"locked-in.\" \n\nStatus chips and badges use a **Full Pill (999px)** radius to differentiate them from interactive buttons.\n\n## Components\n### Buttons\n- **Primary:** Safety Blue background, white text, 56px height.\n- **Urgent/Action:** Service Orange background for \"Start Job\" or \"Emergency\" states.\n- **Stateful:** Buttons transition to a \"Disabled\" grey when a mandatory field (like a photo upload) is missing.\n\n### Job Cards\n- **Structure:** Customer name (Headline-MD) at top-left, Job ID (Label-Bold) at top-right.\n- **Status Chip:** Top-right placement, using the high-contrast status palette.\n- **AMC/Warranty Indicator:** A full-width Amber header bar or a thick Amber left-border (4px) to immediately signal the specific pricing logic.\n\n### Inputs & Forms\n- **High-Contrast:** Input borders must be dark (#7A869A) to be visible in bright sunlight.\n- **Inline Labels:** Labels always remain visible above the field (no floating labels that disappear) to ensure the technician knows what they are filling out at all times.\n\n### Status Chips\n- **Completed:** Green background (#E3FCEF) with Dark Green text (#1D8127).\n- **AMC/Warranty:** Amber background (#FFF0B3) with Dark Brown/Gold text.\n- **In-Progress:** Blue background (#DEEBFF) with Safety Blue text.",
+  "font": "INTER",
+  "headlineFont": "INTER",
+  "headlineFontFamily": "Inter",
+  "labelFont": "INTER",
+  "labelFontFamily": "Inter",
+  "namedColors": {
+    "background": "#faf8ff",
+    "error": "#ba1a1a",
+    "error_container": "#ffdad6",
+    "inverse_on_surface": "#f0f0fb",
+    "inverse_primary": "#b2c5ff",
+    "inverse_surface": "#2e3038",
+    "on_background": "#191b23",
+    "on_error": "#ffffff",
+    "on_error_container": "#93000a",
+    "on_primary": "#ffffff",
+    "on_primary_container": "#c4d2ff",
+    "on_primary_fixed": "#001848",
+    "on_primary_fixed_variant": "#0040a2",
+    "on_secondary": "#ffffff",
+    "on_secondary_container": "#592600",
+    "on_secondary_fixed": "#321200",
+    "on_secondary_fixed_variant": "#753400",
+    "on_surface": "#191b23",
+    "on_surface_variant": "#434654",
+    "on_tertiary": "#ffffff",
+    "on_tertiary_container": "#ffc6b2",
+    "on_tertiary_fixed": "#380d00",
+    "on_tertiary_fixed_variant": "#812800",
+    "outline": "#737685",
+    "outline_variant": "#c3c6d6",
+    "primary": "#003d9b",
+    "primary_container": "#0052cc",
+    "primary_fixed": "#dae2ff",
+    "primary_fixed_dim": "#b2c5ff",
+    "secondary": "#994700",
+    "secondary_container": "#fb7800",
+    "secondary_fixed": "#ffdbc8",
+    "secondary_fixed_dim": "#ffb68b",
+    "surface": "#faf8ff",
+    "surface_bright": "#faf8ff",
+    "surface_container": "#ededf8",
+    "surface_container_high": "#e7e7f2",
+    "surface_container_highest": "#e1e2ec",
+    "surface_container_low": "#f3f3fd",
+    "surface_container_lowest": "#ffffff",
+    "surface_dim": "#d9d9e4",
+    "surface_tint": "#0c56d0",
+    "surface_variant": "#e1e2ec",
+    "tertiary": "#7b2600",
+    "tertiary_container": "#a33500",
+    "tertiary_fixed": "#ffdbcf",
+    "tertiary_fixed_dim": "#ffb59b"
+  },
+  "overridePrimaryColor": "#0052cc",
+  "overrideSecondaryColor": "#ff7a00",
+  "roundness": "ROUND_EIGHT",
+  "spacing": {
+    "gutter": "16px",
+    "margin-mobile": "20px",
+    "stack-gap": "12px",
+    "touch-target-min": "56px",
+    "unit": "8px"
+  },
+  "spacingScale": 2,
+  "typography": {
+    "body-lg": {
+      "fontFamily": "Inter",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "26px"
+    },
+    "body-md": {
+      "fontFamily": "Inter",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px"
+    },
+    "headline-lg": {
+      "fontFamily": "Inter",
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "32px"
+    },
+    "headline-md": {
+      "fontFamily": "Inter",
+      "fontSize": "20px",
+      "fontWeight": "600",
+      "lineHeight": "28px"
+    },
+    "label-bold": {
+      "fontFamily": "Inter",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "letterSpacing": "0.5px",
+      "lineHeight": "20px"
+    },
+    "status-pill": {
+      "fontFamily": "Inter",
+      "fontSize": "12px",
+      "fontWeight": "800",
+      "lineHeight": "16px"
+    }
+  }
+}
