@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FIXXER - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb3ac",
+                        "primary": "#af101a",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-surface-variant": "#5b403d",
+                        "on-background": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline-variant": "#e4beba",
+                        "on-secondary-fixed-variant": "#474746",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary": "#565858",
+                        "background": "#fbf9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#8f6f6c",
+                        "surface-container-low": "#f5f3f3",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbdad9",
+                        "secondary-container": "#e2dfde",
+                        "on-primary-fixed": "#410003",
+                        "inverse-surface": "#303031",
+                        "inverse-on-surface": "#f2f0f0",
+                        "tertiary-container": "#6e7070",
+                        "on-primary-container": "#fff2f0",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb3ac",
+                        "primary-container": "#d32f2f",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#e3e2e2",
+                        "surface-tint": "#ba1a20",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary": "#5f5e5e",
+                        "surface": "#fbf9f9",
+                        "on-secondary-container": "#636262",
+                        "on-primary-fixed-variant": "#930010",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "surface-bright": "#fbf9f9",
+                        "on-tertiary-container": "#f4f4f4",
+                        "on-surface": "#1b1c1c",
+                        "surface-container": "#efeded",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c6c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .input-focus-border:focus-within {
+            border-bottom-color: #af101a;
+            border-width: 2px;
+            margin-bottom: -1px; /* Prevent layout shift */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Ambient background layer for depth -->
+<div class="absolute inset-0 z-0 flex justify-center items-center opacity-40 pointer-events-none">
+<div class="w-[800px] h-[800px] bg-primary-fixed-dim/20 rounded-full blur-3xl absolute top-[-200px] right-[-200px]"></div>
+<div class="w-[600px] h-[600px] bg-secondary-fixed/30 rounded-full blur-3xl absolute bottom-[-100px] left-[-100px]"></div>
+</div>
+<!-- Login Container -->
+<main class="relative z-10 w-full max-w-md px-margin-mobile md:px-0">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-surface-container p-8 md:p-12 relative overflow-hidden">
+<!-- Logo & Brand Header -->
+<div class="text-center mb-10">
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-primary">FIXXER</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Technician Portal</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col space-y-8" id="loginForm" onsubmit="event.preventDefault(); showOtpState();">
+<!-- Phone Number Input Group -->
+<div class="flex flex-col space-y-2" id="phoneInputGroup">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="phone">Phone Number</label>
+<div class="flex items-end border-b border-outline hover:border-on-surface transition-colors duration-200 input-focus-border">
+<span class="font-body-lg text-body-lg text-on-surface mr-3 pb-2">+1</span>
+<input autocomplete="tel" class="w-full bg-transparent border-none focus:ring-0 font-body-lg text-body-lg text-on-surface p-0 pb-2 placeholder:text-surface-dim" id="phone" name="phone" placeholder="(555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- OTP Input Group (Hidden initially) -->
+<div class="hidden flex-col space-y-2" id="otpInputGroup">
+<div class="flex justify-between items-center w-full">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="otp">Verification Code</label>
+<button class="font-label-caps text-label-caps text-primary hover:text-primary-container transition-colors" onclick="resetLogin()" type="button">Edit Number</button>
+</div>
+<div class="flex justify-between gap-3 mt-4" id="otp-container">
+<input autofocus="" class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 text-center bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg font-headline-md text-headline-md text-on-surface transition-all" maxlength="1" type="text"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-6">
+                        Didn't receive code? <button class="text-primary hover:underline font-semibold ml-1" type="button">Resend</button>
+</p>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-on-background text-on-primary font-label-caps text-label-caps uppercase py-4 rounded-lg hover:bg-primary transition-colors duration-300 flex items-center justify-center gap-2 mt-4" id="actionBtn" type="submit">
+                    Send Code
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Decorative Line -->
+<div class="w-12 h-[1px] bg-outline-variant mx-auto mt-10"></div>
+<p class="text-center font-body-md text-body-md text-on-surface-variant mt-6">
+                Authorized Personnel Only
+            </p>
+</div>
+</main>
+<script>
+        function showOtpState() {
+            const phoneGroup = document.getElementById('phoneInputGroup');
+            const otpGroup = document.getElementById('otpInputGroup');
+            const actionBtn = document.getElementById('actionBtn');
+
+            phoneGroup.classList.add('hidden');
+            otpGroup.classList.remove('hidden');
+            otpGroup.classList.add('flex');
+            
+            actionBtn.innerHTML = `
+                Verify & Login
+                <span class="material-symbols-outlined text-[18px]">login</span>
+            `;
+            actionBtn.onclick = function(e) {
+                e.preventDefault();
+                // Simulate login success - in real app would redirect
+                actionBtn.innerHTML = `
+                    <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+                    Authenticating...
+                `;
+                setTimeout(() => {
+                    actionBtn.classList.remove('bg-on-background', 'hover:bg-primary');
+                    actionBtn.classList.add('bg-primary');
+                    actionBtn.innerHTML = `
+                        Success
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    `;
+                }, 1500);
+            };
+
+            // Focus first OTP input
+            const firstInput = otpGroup.querySelector('input');
+            if(firstInput) firstInput.focus();
+        }
+
+        function resetLogin() {
+            const phoneGroup = document.getElementById('phoneInputGroup');
+            const otpGroup = document.getElementById('otpInputGroup');
+            const actionBtn = document.getElementById('actionBtn');
+
+            otpGroup.classList.add('hidden');
+            otpGroup.classList.remove('flex');
+            phoneGroup.classList.remove('hidden');
+            
+            actionBtn.innerHTML = `
+                Send Code
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            `;
+            actionBtn.onclick = null; // Reset to default submit behavior
+            actionBtn.type = "submit";
+        }
+
+        // Auto-advance OTP inputs
+        document.getElementById('otp-container').addEventListener('input', function (e) {
+            var target = e.target;
+            var maxLength = parseInt(target.attributes["maxlength"].value, 10);
+            var myLength = target.value.length;
+            if (myLength >= maxLength) {
+                var next = target;
+                while (next = next.nextElementSibling) {
+                    if (next == null)
+                        break;
+                    if (next.tagName.toLowerCase() == "input") {
+                        next.focus();
+                        break;
+                    }
+                }
+            }
+        });
+
+        // Handle backspace in OTP
+        document.getElementById('otp-container').addEventListener('keydown', function(e) {
+            var target = e.target;
+            if (e.key === "Backspace" && target.value.length === 0) {
+                var prev = target;
+                while (prev = prev.previousElementSibling) {
+                    if (prev == null)
+                        break;
+                    if (prev.tagName.toLowerCase() == "input") {
+                        prev.focus();
+                        prev.value = "";
+                        break;
+                    }
+                }
+            }
+        });
+    </script>
+</body></html>

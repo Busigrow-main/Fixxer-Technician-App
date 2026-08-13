@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FIXXER - Enable Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e2ddd4",
+                      "primary-fixed": "#ffcc00",
+                      "primary": "#1a1a1a",
+                      "on-secondary-container": "#1a1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#1a1a1a",
+                      "error-container": "#ffdad6",
+                      "surface": "#f5f0e8",
+                      "primary-container": "#ffcc00",
+                      "on-tertiary-fixed-variant": "#1a1a1a",
+                      "surface-container": "#eee9e0",
+                      "primary-fixed-dim": "#e6b800",
+                      "on-surface-variant": "#4a4a4a",
+                      "tertiary": "#0055ff",
+                      "tertiary-container": "#d6e3ff",
+                      "surface-bright": "#faf7f2",
+                      "secondary": "#e63b2e",
+                      "on-background": "#1a1a1a",
+                      "inverse-surface": "#1a1a1a",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#f5f0e8",
+                      "inverse-on-surface": "#f5f0e8",
+                      "surface-tint": "#1a1a1a",
+                      "secondary-container": "#ffdad6",
+                      "on-primary-container": "#1a1a1a",
+                      "surface-container-high": "#e8e3da",
+                      "on-tertiary-container": "#1a1a1a",
+                      "outline-variant": "#d0cbc3",
+                      "on-primary-fixed": "#1a1a1a",
+                      "secondary-fixed-dim": "#ffb3ab",
+                      "secondary-fixed": "#ffdad6",
+                      "on-tertiary-fixed": "#1a1a1a",
+                      "tertiary-fixed-dim": "#a8c6ff",
+                      "surface-variant": "#e8e3da",
+                      "surface-container-low": "#f2ede5",
+                      "on-secondary-fixed": "#1a1a1a",
+                      "background": "#f5f0e8",
+                      "surface-dim": "#d6d1c9",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#1a1a1a",
+                      "tertiary-fixed": "#d6e3ff",
+                      "on-surface": "#1a1a1a",
+                      "on-secondary": "#1a1a1a",
+                      "outline": "#1a1a1a",
+                      "error": "#cc0000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Space Grotesk"
+                      ],
+                      "display": [
+                              "Space Grotesk"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        /* Brutalist Toggle Styles */
+        .brutalist-toggle-input:checked + .brutalist-toggle-bg {
+            background-color: #ffcc00; /* primary-container */
+        }
+        .brutalist-toggle-input:checked + .brutalist-toggle-bg .brutalist-toggle-knob {
+            transform: translateX(1.5rem);
+            background-color: #1a1a1a; /* primary */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-primary font-body min-h-screen flex flex-col relative selection:bg-primary-container selection:text-primary">
+<!-- Top Navigation (Onboarding Header) -->
+<header class="w-full top-0 sticky z-10 border-b-[3px] border-outline shadow-sm bg-surface transition-colors duration-200">
+<div class="flex items-center justify-between px-6 md:px-8 py-5 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<!-- Leading Icon removed for linear flow, keeping brand only -->
+<span class="font-display text-2xl md:text-3xl font-extrabold tracking-tighter text-primary uppercase">FIXXER</span>
+</div>
+<!-- Progress indicator replacing trailing icon for onboarding context -->
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm tracking-widest text-primary uppercase">Step 3 of 3</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-6 md:p-12 relative">
+<!-- Background Decoration (Bauhaus Geometric) -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Large offset geometric shape -->
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-primary-container border-[3px] border-primary z-0 shadow-[8px_8px_0px_0px_#1a1a1a] hidden md:block"></div>
+</div>
+<div class="max-w-2xl w-full relative z-10">
+<!-- Header Section -->
+<div class="mb-12">
+<h1 class="font-headline text-5xl md:text-7xl font-bold uppercase tracking-tight text-primary mb-4 leading-none relative inline-block">
+                    Enable<br/>Access
+                    <!-- Brutalist underline decoration -->
+<span class="absolute -bottom-2 left-0 w-full h-[6px] bg-secondary hidden sm:block"></span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant font-medium mt-6 md:mt-8 max-w-lg border-l-[4px] border-primary pl-4">
+                    To connect you with local opportunities and provide a seamless workflow, FIXXER requires specific device permissions. We respect your privacy.
+                </p>
+</div>
+<!-- Permissions List (Bento-inspired rows) -->
+<div class="space-y-6">
+<!-- Location Permission -->
+<div class="bg-surface-container-lowest border-[3px] border-primary p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[8px_8px_0px_0px_#1a1a1a] transition-all">
+<div class="flex items-start gap-5">
+<div class="bg-tertiary text-on-tertiary p-3 border-[2px] border-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="location_on" data-weight="fill" style="font-size: 32px;">location_on</span>
+</div>
+<div>
+<h2 class="font-headline text-2xl font-bold uppercase tracking-wide text-primary mb-1">Location Services</h2>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+                                Required to discover relevant jobs near your current location and optimize routing.
+                            </p>
+</div>
+</div>
+<!-- Brutalist Toggle -->
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 ml-auto md:ml-0 mt-4 md:mt-0">
+<input checked="" class="sr-only brutalist-toggle-input" type="checkbox"/>
+<div class="w-16 h-8 border-[3px] border-primary bg-surface-container-high brutalist-toggle-bg transition-colors relative">
+<div class="absolute top-1/2 -translate-y-1/2 left-[2px] w-6 h-6 border-[2px] border-primary bg-surface-container-lowest brutalist-toggle-knob transition-transform"></div>
+</div>
+</label>
+</div>
+<!-- Camera Permission -->
+<div class="bg-surface-container-lowest border-[3px] border-primary p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[8px_8px_0px_0px_#1a1a1a] transition-all">
+<div class="flex items-start gap-5">
+<div class="bg-primary-container text-primary p-3 border-[2px] border-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="photo_camera" data-weight="fill" style="font-size: 32px;">photo_camera</span>
+</div>
+<div>
+<h2 class="font-headline text-2xl font-bold uppercase tracking-wide text-primary mb-1">Camera Access</h2>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+                                Necessary to capture and upload verifiable proof of work upon job completion.
+                            </p>
+</div>
+</div>
+<!-- Brutalist Toggle -->
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 ml-auto md:ml-0 mt-4 md:mt-0">
+<input class="sr-only brutalist-toggle-input" type="checkbox"/>
+<div class="w-16 h-8 border-[3px] border-primary bg-surface-container-high brutalist-toggle-bg transition-colors relative">
+<div class="absolute top-1/2 -translate-y-1/2 left-[2px] w-6 h-6 border-[2px] border-primary bg-surface-container-lowest brutalist-toggle-knob transition-transform"></div>
+</div>
+</label>
+</div>
+<!-- Notifications Permission -->
+<div class="bg-surface-container-lowest border-[3px] border-primary p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[8px_8px_0px_0px_#1a1a1a] transition-all">
+<div class="flex items-start gap-5">
+<div class="bg-secondary text-on-error p-3 border-[2px] border-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="notifications_active" data-weight="fill" style="font-size: 32px;">notifications_active</span>
+</div>
+<div>
+<h2 class="font-headline text-2xl font-bold uppercase tracking-wide text-primary mb-1">Push Notifications</h2>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+                                Get instant alerts for high-priority tasks, job assignments, and critical updates.
+                            </p>
+</div>
+</div>
+<!-- Brutalist Toggle -->
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 ml-auto md:ml-0 mt-4 md:mt-0">
+<input checked="" class="sr-only brutalist-toggle-input" type="checkbox"/>
+<div class="w-16 h-8 border-[3px] border-primary bg-surface-container-high brutalist-toggle-bg transition-colors relative">
+<div class="absolute top-1/2 -translate-y-1/2 left-[2px] w-6 h-6 border-[2px] border-primary bg-surface-container-lowest brutalist-toggle-knob transition-transform"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="mt-12 flex justify-end">
+<button class="bg-primary text-on-primary font-headline text-xl font-bold uppercase tracking-wider px-10 py-5 border-[3px] border-primary hover:bg-primary-container hover:text-primary transition-colors shadow-[6px_6px_0px_0px_#1a1a1a] active:translate-y-1 active:translate-x-1 active:shadow-[2px_2px_0px_0px_#1a1a1a] flex items-center gap-3">
+                    Go to Dashboard
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Navigation shell suppressed due to 'Linear/Transactional' Onboarding intent context -->
+</body></html>
