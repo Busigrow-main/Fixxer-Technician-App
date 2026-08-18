@@ -89,6 +89,9 @@ export default function JobDetailsScreen() {
           label={openClaim ? 'Open' : undefined}
         />
         {job.isAmc ? <StatusChip tone="warning" label="AMC" /> : null}
+        {job.isWarrantyClaim || job.serviceType === 'WARRANTY_CHECK' ? (
+          <StatusChip tone="warning" label="Warranty claim" />
+        ) : null}
       </View>
       <Text style={styles.title}>{serviceName(job)}</Text>
       {job.problem || job.description ? (
@@ -110,6 +113,21 @@ export default function JobDetailsScreen() {
           />
         ) : null}
       </Card>
+
+      {(job.originalParts?.length ?? 0) > 0 ? (
+        <>
+          <SectionHeader title="Previously installed parts" icon="shield.fill" iconFallback="🛡️" />
+          <Card style={styles.infoCard}>
+            {job.originalParts!.map((p) => (
+              <InfoRow
+                key={p.usageId}
+                label={`${p.partName}${p.serialNumber ? ` · ${p.serialNumber}` : ''}`}
+                value={p.covered ? 'Under warranty' : p.warrantyStatus}
+              />
+            ))}
+          </Card>
+        </>
+      ) : null}
 
       <SectionHeader title="Job Info" icon="wrench.and.screwdriver.fill" iconFallback="🔧" />
       <Card style={styles.infoCard}>

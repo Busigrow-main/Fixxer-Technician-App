@@ -104,6 +104,7 @@ export default function JobSheetScreen() {
     () => new Date().toISOString().slice(0, 10),
   );
   const [selfWarrantyMonths, setSelfWarrantyMonths] = useState('');
+  const [replacedUsageId, setReplacedUsageId] = useState<string | null>(null);
   const [usingLocalDraft, setUsingLocalDraft] = useState(false);
 
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
@@ -491,6 +492,7 @@ export default function JobSheetScreen() {
           ? new Date(partInstallDate).toISOString()
           : undefined,
         warrantyMonths: months > 0 ? months : undefined,
+        replacedUsageId: replacedUsageId || undefined,
       });
       const refreshed = await jobsApi.getJobSheet(jobId);
       applyServerMeta(refreshed);
@@ -498,6 +500,7 @@ export default function JobSheetScreen() {
       setQty('1');
       setPartSerial('');
       setPartInstallDate(new Date().toISOString().slice(0, 10));
+      setReplacedUsageId(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not add part.');
     } finally {
@@ -539,6 +542,7 @@ export default function JobSheetScreen() {
           ? new Date(partInstallDate || Date.now()).toISOString()
           : undefined,
         warrantyMonths: months && months > 0 ? months : undefined,
+        replacedUsageId: replacedUsageId || undefined,
       });
       const refreshed = await jobsApi.getJobSheet(jobId);
       applyServerMeta(refreshed);
@@ -550,6 +554,7 @@ export default function JobSheetScreen() {
       setPartSerial('');
       setPartInstallDate(new Date().toISOString().slice(0, 10));
       setQty('1');
+      setReplacedUsageId(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not add self part.');
     } finally {
@@ -877,6 +882,53 @@ export default function JobSheetScreen() {
       </Card>
 
       <SectionHeader title="Spare parts" icon="wrench.fill" iconFallback="🔧" />
+      {sheet?.isWarrantyClaim && (sheet.originalParts?.length ?? 0) > 0 ? (
+        <Card style={styles.gap}>
+          <Text style={styles.feeHint}>
+            Warranty claim — previously installed parts. Replace a covered serial at no charge to
+            the customer.
+          </Text>
+          {sheet.originalParts!.map((p) => {
+            const selected = replacedUsageId === p.usageId;
+            return (
+              <View key={p.usageId} style={styles.partLine}>
+                <View style={styles.flex1}>
+                  <Text style={styles.invName}>
+                    {p.partName} × {p.quantity}
+                  </Text>
+                  <Text style={styles.invMeta}>
+                    {p.serialNumber ? `S/N ${p.serialNumber}` : 'No serial'}
+                    {p.covered ? ' · under warranty' : ` · ${p.warrantyStatus.toLowerCase()}`}
+                  </Text>
+                </View>
+                {p.covered ? (
+                  <Pressable
+                    onPress={() => {
+                      setReplacedUsageId(selected ? null : p.usageId);
+                      if (!selected) {
+                        if (p.isThirdParty || p.sourcedBy === 'SELF') {
+                          setPartMode('self');
+                          setSelfName(p.partName);
+                          setSelfCost('0');
+                        } else {
+                          setPartMode('inventory');
+                          if (p.sparePartId) {
+                            const match = inventory.find((i) => i._id === p.sparePartId);
+                            if (match) setSelectedPart(match);
+                          }
+                        }
+                      }
+                    }}>
+                    <Text style={styles.replace}>
+                      {selected ? 'Selected' : 'Replace free'}
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            );
+          })}
+        </Card>
+      ) : null}
       <View style={styles.tabs}>
         <Pressable
           style={[styles.tab, partMode === 'inventory' && styles.tabOn]}
@@ -902,9 +954,15 @@ export default function JobSheetScreen() {
 
       {partMode === 'inventory' ? (
         <Card style={styles.gap}>
-          <Text style={styles.feeHint}>
-            You earn 10% commission on Fixxer inventory parts. The remaining 90% goes to Fixxer.
-          </Text>
+          {replacedUsageId ? (
+            <Text style={styles.feeHint}>
+              Warranty replacement selected — customer will not be charged for this part.
+            </Text>
+          ) : (
+            <Text style={styles.feeHint}>
+              You earn 10% commission on Fixxer inventory parts. The remaining 90% goes to Fixxer.
+            </Text>
+          )}
           <TextField
             label="Search inventory"
             value={partQuery}
@@ -1088,14 +1146,18 @@ export default function JobSheetScreen() {
                   </Text>
                   <Text style={styles.invMeta}>
                     {self ? 'Self / outside' : 'Fixxer inventory'}
-                    {p.cost != null
-                      ? ` · ${inr(p.cost)} each · line ${inr((p.cost || 0) * (p.quantity || 1))}`
-                      : ''}
-                    {self
-                      ? ' · ₹100 fee to Fixxer'
+                    {p.warrantyCovered
+                      ? ' · warranty replacement (no charge)'
                       : p.cost != null
-                        ? ` · you earn ${inr((p.cost || 0) * (p.quantity || 1) * 0.1)}`
+                        ? ` · ${inr(p.cost)} each · line ${inr((p.cost || 0) * (p.quantity || 1))}`
                         : ''}
+                    {p.warrantyCovered
+                      ? ''
+                      : self
+                        ? ' · ₹100 fee to Fixxer'
+                        : p.cost != null
+                          ? ` · you earn ${inr((p.cost || 0) * (p.quantity || 1) * 0.1)}`
+                          : ''}
                   </Text>
                   {p.serialNumber ? (
                     <Text style={styles.invMeta}>
@@ -1271,6 +1333,11 @@ const styles = StyleSheet.create({
     fontFamily: FixxerFonts.body.semibold,
     fontSize: 13,
     color: Fixxer.color.danger,
+  },
+  replace: {
+    fontFamily: FixxerFonts.body.semibold,
+    fontSize: 13,
+    color: Fixxer.color.brand,
   },
   tabs: { flexDirection: 'row', gap: 8 },
   tab: {

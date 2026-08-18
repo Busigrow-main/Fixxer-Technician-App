@@ -200,6 +200,11 @@ export interface JobDetail extends Job {
   jobDetails?: JobDetailsFields;
   jobSheetRevision?: number;
   technicianSettlement?: TechnicianSettlement;
+  isWarrantyClaim?: boolean;
+  originalParts?: OriginalInstalledPart[];
+  installedParts?: OriginalInstalledPart[];
+  serviceType?: string;
+  parentId?: string;
 }
 
 export interface ProductDetails {
@@ -242,6 +247,26 @@ export interface SparePartUsageLine {
   serialNumber?: string;
   installedAt?: string;
   warrantyMonths?: number;
+  warrantyCovered?: boolean;
+  replacedUsageId?: string;
+}
+
+export interface OriginalInstalledPart {
+  usageId: string;
+  visitId?: string;
+  partName: string;
+  serialNumber?: string;
+  sparePartId?: string;
+  quantity: number;
+  cost?: number;
+  installedAt?: string;
+  warrantyMonths?: number;
+  warrantyEnd?: string;
+  warrantyStatus: 'ACTIVE' | 'EXPIRED' | 'CLAIMED' | 'NONE';
+  covered: boolean;
+  warrantyCovered?: boolean;
+  sourcedBy?: string;
+  isThirdParty?: boolean;
 }
 
 export interface JobVisit {
@@ -277,6 +302,10 @@ export interface JobSheet {
   };
   technicianSettlement?: TechnicianSettlement;
   editable: boolean;
+  serviceType?: string;
+  parentId?: string;
+  isWarrantyClaim?: boolean;
+  originalParts?: OriginalInstalledPart[];
 }
 
 export interface SparePartInventoryItem {
