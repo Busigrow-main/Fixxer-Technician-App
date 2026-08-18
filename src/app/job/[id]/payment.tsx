@@ -31,15 +31,11 @@ export default function PaymentScreen() {
 
   const job = state.data;
   const invoice = job?.invoiceData;
-  const labour = invoice?.labourCharge ?? 0;
-  const parts = invoice?.partsCharge ?? 0;
-  const total = invoice?.totalAmount ?? labour + parts;
-
-  // #region agent log
-  if (job) {
-    fetch('http://127.0.0.1:7355/ingest/99926b9b-4ef7-4fac-b539-22a58883fa42',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'7c1315'},body:JSON.stringify({sessionId:'7c1315',runId:'pre-fix',hypothesisId:'H1',location:'payment.tsx:render',message:'payment screen invoice fields used for breakdown',data:{jobId:String(job._id||id),labourFromLabourCharge:invoice?.labourCharge??null,partsFromPartsCharge:invoice?.partsCharge??null,serviceTotal:invoice?.serviceTotal??null,partsTotal:invoice?.partsTotal??null,totalAmount:invoice?.totalAmount??null,displayedLabour:labour,displayedParts:parts,displayedTotal:total,completionLabour:(job as any).completionData?.labourCharge??null,completionParts:(job as any).completionData?.partsCharge??null,additionalCharges:(invoice?.additionalCharges||[]).map((c:any)=>({label:c.label,amount:c.amount}))},timestamp:Date.now()})}).catch(()=>{});
-  }
-  // #endregion
+  const labour = invoice?.serviceTotal ?? invoice?.labourCharge ?? 0;
+  const parts = invoice?.partsTotal ?? invoice?.partsCharge ?? 0;
+  const extras = invoice?.additionalCharges ?? [];
+  const extrasTotal = extras.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+  const total = invoice?.totalAmount ?? labour + parts + extrasTotal;
 
   async function confirm() {
     if (busy) return;
@@ -78,6 +74,9 @@ export default function PaymentScreen() {
       <Card style={styles.summary}>
         <Row label="Labour" value={inr(labour)} />
         <Row label="Parts & Materials" value={inr(parts)} />
+        {extras.map((c, i) => (
+          <Row key={`${c.label}-${i}`} label={c.label || 'Additional charge'} value={inr(c.amount || 0)} />
+        ))}
         <View style={styles.divider} />
         <Row label="Total Due" value={inr(total)} strong />
       </Card>

@@ -125,8 +125,17 @@ export default function JobDetailsScreen() {
         <>
           <SectionHeader title="Invoice" icon="doc.text.fill" iconFallback="🧾" />
           <Card style={styles.infoCard}>
-            <InfoRow label="Labour" value={inr(job.invoiceData.labourCharge)} />
-            <InfoRow label="Parts" value={inr(job.invoiceData.partsCharge)} />
+            <InfoRow
+              label="Labour"
+              value={inr(job.invoiceData.serviceTotal ?? job.invoiceData.labourCharge)}
+            />
+            <InfoRow
+              label="Parts"
+              value={inr(job.invoiceData.partsTotal ?? job.invoiceData.partsCharge)}
+            />
+            {(job.invoiceData.additionalCharges || []).map((c, i) => (
+              <InfoRow key={`${c.label}-${i}`} label={c.label || 'Additional'} value={inr(c.amount || 0)} />
+            ))}
             <InfoRow label="Total" value={inr(job.invoiceData.totalAmount)} strong />
           </Card>
         </>
