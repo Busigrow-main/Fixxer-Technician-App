@@ -53,6 +53,17 @@ export default function EarningsScreen() {
             <Text style={styles.totalMeta}>
               {state.data?.summary.transactions ?? 0} transactions
             </Text>
+            {state.data?.summary.breakdown ? (
+              <View style={styles.breakdown}>
+                <Text style={styles.totalMeta}>
+                  Service {inr(state.data.summary.breakdown.labour)} · Parts{' '}
+                  {inr(state.data.summary.breakdown.parts)}
+                  {state.data.summary.breakdown.fees
+                    ? ` · Fees ${inr(state.data.summary.breakdown.fees)}`
+                    : ''}
+                </Text>
+              </View>
+            ) : null}
           </Card>
 
           <SectionHeader title="Payout History" icon="clock.arrow.circlepath" iconFallback="🧾" />
@@ -60,13 +71,21 @@ export default function EarningsScreen() {
             state.data.history.map((e) => (
               <Card key={e._id} style={styles.row}>
                 <View style={styles.rowLeft}>
-                  <Text style={styles.rowType}>{e.type.replace(/_/g, ' ')}</Text>
+                  <Text style={styles.rowType}>
+                    {e.label || e.type.replace(/_/g, ' ')}
+                  </Text>
                   <Text style={styles.rowMeta}>
                     {formatDate(e.earnedAt)}
                     {e.paymentMethod ? ` · ${e.paymentMethod}` : ''}
                   </Text>
                 </View>
-                <Text style={styles.rowAmount}>{inr(e.amount)}</Text>
+                <Text
+                  style={[
+                    styles.rowAmount,
+                    e.amount < 0 ? styles.rowDebit : undefined,
+                  ]}>
+                  {e.amount < 0 ? `−${inr(Math.abs(e.amount))}` : inr(e.amount)}
+                </Text>
               </Card>
             ))
           ) : (
@@ -144,4 +163,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: Fixxer.color.success,
   },
+  rowDebit: {
+    color: Fixxer.color.danger,
+  },
+  breakdown: { marginTop: 8 },
 });

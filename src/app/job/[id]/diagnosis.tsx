@@ -238,6 +238,7 @@ export default function JobSheetScreen() {
                 },
                 visits: [],
                 selfPartFeePreview: { feePerLine: 100, selfPartCount: 0, totalFee: 0 },
+                technicianSettlement: undefined,
                 editable: true,
               } as JobSheet);
               setError('Showing locally saved draft — not synced to server yet.');
@@ -901,6 +902,9 @@ export default function JobSheetScreen() {
 
       {partMode === 'inventory' ? (
         <Card style={styles.gap}>
+          <Text style={styles.feeHint}>
+            You earn 10% commission on Fixxer inventory parts. The remaining 90% goes to Fixxer.
+          </Text>
           <TextField
             label="Search inventory"
             value={partQuery}
@@ -1083,11 +1087,15 @@ export default function JobSheetScreen() {
                     {name} × {p.quantity || 1}
                   </Text>
                   <Text style={styles.invMeta}>
-                    {self ? 'Self' : 'Inventory'}
+                    {self ? 'Self / outside' : 'Fixxer inventory'}
                     {p.cost != null
                       ? ` · ${inr(p.cost)} each · line ${inr((p.cost || 0) * (p.quantity || 1))}`
                       : ''}
-                    {self ? ' · ₹100 fee' : ''}
+                    {self
+                      ? ' · ₹100 fee to Fixxer'
+                      : p.cost != null
+                        ? ` · you earn ${inr((p.cost || 0) * (p.quantity || 1) * 0.1)}`
+                        : ''}
                   </Text>
                   {p.serialNumber ? (
                     <Text style={styles.invMeta}>
@@ -1112,8 +1120,8 @@ export default function JobSheetScreen() {
 
       {fee && fee.selfPartCount > 0 ? (
         <Text style={styles.feeBanner}>
-          Self parts fee: ₹{fee.feePerLine} × {fee.selfPartCount} = {inr(fee.totalFee)} (at job
-          close)
+          Outside-parts fee: ₹{fee.feePerLine} × {fee.selfPartCount} = {inr(fee.totalFee)}{' '}
+          (deducted from your earnings at payment)
         </Text>
       ) : null}
 
@@ -1129,8 +1137,16 @@ export default function JobSheetScreen() {
       </View>
 
       <Card style={styles.totalCard}>
-        <Text style={styles.totalLabel}>CUSTOMER TOTAL</Text>
-        <Text style={styles.totalValue}>{inr(total)}</Text>
+        <View style={styles.flex1}>
+          <Text style={styles.totalLabel}>CUSTOMER TOTAL</Text>
+          <Text style={styles.totalValue}>{inr(total)}</Text>
+          {sheet?.technicianSettlement ? (
+            <Text style={styles.shareHint}>
+              You keep {inr(sheet.technicianSettlement.technicianNet)} · Fixxer{' '}
+              {inr(sheet.technicianSettlement.fixxerNet)}
+            </Text>
+          ) : null}
+        </View>
       </Card>
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -1387,6 +1403,12 @@ const styles = StyleSheet.create({
     fontFamily: FixxerFonts.headline.bold,
     color: '#fff',
     fontSize: 26,
+  },
+  shareHint: {
+    fontFamily: FixxerFonts.body.semibold,
+    color: '#c9c9cf',
+    fontSize: 12,
+    marginTop: 6,
   },
   devHint: {
     fontFamily: FixxerFonts.body.bold,

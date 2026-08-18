@@ -164,6 +164,22 @@ export interface InvoiceData {
   additionalCharges?: { label: string; amount: number }[];
 }
 
+/** Technician vs Fixxer split of a collected job payment. */
+export interface TechnicianSettlement {
+  customerTotal: number;
+  labour: number;
+  additionalTotal: number;
+  inventoryPartsTotal: number;
+  inventoryCommission: number;
+  inventoryCommissionRate: number;
+  inventoryToFixxer: number;
+  selfPartsTotal: number;
+  selfPartCount: number;
+  selfPartFee: number;
+  technicianNet: number;
+  fixxerNet: number;
+}
+
 /** A booking as returned by GET /v1/jobs/:id (detail, formatted). */
 export interface JobDetail extends Job {
   customer?: JobPopulatedRef;
@@ -183,6 +199,7 @@ export interface JobDetail extends Job {
   productDetails?: ProductDetails;
   jobDetails?: JobDetailsFields;
   jobSheetRevision?: number;
+  technicianSettlement?: TechnicianSettlement;
 }
 
 export interface ProductDetails {
@@ -258,6 +275,7 @@ export interface JobSheet {
     selfPartCount: number;
     totalFee: number;
   };
+  technicianSettlement?: TechnicianSettlement;
   editable: boolean;
 }
 
@@ -280,6 +298,7 @@ export interface Earning {
   bookingId?: string;
   amount: number;
   type: 'LABOUR' | 'PARTS' | 'BONUS' | 'JOINING_FEE_REFUND' | 'SELF_PART_FEE';
+  label?: string;
   paymentMethod?: string;
   description?: string;
   earnedAt: string;
@@ -289,6 +308,12 @@ export interface EarningsSummary {
   period: 'daily' | 'weekly' | 'monthly';
   total: number;
   transactions: number;
+  breakdown?: {
+    labour: number;
+    parts: number;
+    fees: number;
+    other: number;
+  };
 }
 
 export interface AppNotification {

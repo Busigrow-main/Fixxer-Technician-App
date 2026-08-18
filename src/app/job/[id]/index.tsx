@@ -136,7 +136,13 @@ export default function JobDetailsScreen() {
             {(job.invoiceData.additionalCharges || []).map((c, i) => (
               <InfoRow key={`${c.label}-${i}`} label={c.label || 'Additional'} value={inr(c.amount || 0)} />
             ))}
-            <InfoRow label="Total" value={inr(job.invoiceData.totalAmount)} strong />
+            <InfoRow label="Customer total" value={inr(job.invoiceData.totalAmount)} strong />
+            {job.technicianSettlement ? (
+              <>
+                <InfoRow label="Your share" value={inr(job.technicianSettlement.technicianNet)} />
+                <InfoRow label="Due to Fixxer" value={inr(job.technicianSettlement.fixxerNet)} />
+              </>
+            ) : null}
           </Card>
         </>
       ) : null}
