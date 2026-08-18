@@ -114,17 +114,23 @@ export default function JobDetailsScreen() {
         ) : null}
       </Card>
 
-      {(job.originalParts?.length ?? 0) > 0 ? (
+      {job.isWarrantyClaim || job.serviceType === 'WARRANTY_CHECK' || (job.originalParts?.length ?? 0) > 0 ? (
         <>
           <SectionHeader title="Previously installed parts" icon="shield.fill" iconFallback="🛡️" />
           <Card style={styles.infoCard}>
-            {job.originalParts!.map((p) => (
-              <InfoRow
-                key={p.usageId}
-                label={`${p.partName}${p.serialNumber ? ` · ${p.serialNumber}` : ''}`}
-                value={p.covered ? 'Under warranty' : p.warrantyStatus}
-              />
-            ))}
+            {(job.originalParts?.length ?? 0) > 0 ? (
+              job.originalParts!.map((p) => (
+                <View key={p.usageId} style={styles.partBlock}>
+                  <Text style={styles.partName}>{p.partName}</Text>
+                  <Text style={styles.partMeta}>
+                    {p.serialNumber ? `Serial ${p.serialNumber}` : 'No serial on file'}
+                    {p.covered ? ' · under warranty' : p.warrantyStatus ? ` · ${p.warrantyStatus}` : ''}
+                  </Text>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.partMeta}>No spare parts recorded on the original job.</Text>
+            )}
           </Card>
         </>
       ) : null}
@@ -310,6 +316,22 @@ const styles = StyleSheet.create({
     color: Fixxer.color.text,
   },
   infoStrong: { fontSize: 16, color: Fixxer.color.brand },
+  partBlock: {
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: Fixxer.color.border,
+  },
+  partName: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 15,
+    color: Fixxer.color.text,
+  },
+  partMeta: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 13,
+    color: Fixxer.color.textMuted,
+    marginTop: 2,
+  },
   error: {
     fontFamily: FixxerFonts.body.semibold,
     color: Fixxer.color.danger,

@@ -882,14 +882,16 @@ export default function JobSheetScreen() {
       </Card>
 
       <SectionHeader title="Spare parts" icon="wrench.fill" iconFallback="🔧" />
-      {sheet?.isWarrantyClaim && (sheet.originalParts?.length ?? 0) > 0 ? (
+      {sheet?.isWarrantyClaim || sheet?.serviceType === 'WARRANTY_CHECK' || (sheet?.originalParts?.length ?? 0) > 0 ? (
         <Card style={styles.gap}>
           <Text style={styles.feeHint}>
             Warranty claim — previously installed parts. Replace a covered serial at no charge to
             the customer.
           </Text>
-          {sheet.originalParts!.map((p) => {
+          {(sheet?.originalParts?.length ?? 0) > 0 ? (
+            (sheet?.originalParts || []).map((p) => {
             const selected = replacedUsageId === p.usageId;
+            const canReplaceFree = p.covered && !String(p.usageId).startsWith('invoice:');
             return (
               <View key={p.usageId} style={styles.partLine}>
                 <View style={styles.flex1}>
@@ -898,10 +900,10 @@ export default function JobSheetScreen() {
                   </Text>
                   <Text style={styles.invMeta}>
                     {p.serialNumber ? `S/N ${p.serialNumber}` : 'No serial'}
-                    {p.covered ? ' · under warranty' : ` · ${p.warrantyStatus.toLowerCase()}`}
+                    {p.covered ? ' · under warranty' : ` · ${String(p.warrantyStatus || 'none').toLowerCase()}`}
                   </Text>
                 </View>
-                {p.covered ? (
+                {canReplaceFree ? (
                   <Pressable
                     onPress={() => {
                       setReplacedUsageId(selected ? null : p.usageId);
@@ -926,7 +928,10 @@ export default function JobSheetScreen() {
                 ) : null}
               </View>
             );
-          })}
+          })
+          ) : (
+            <Text style={styles.invMeta}>No spare parts recorded on the original job.</Text>
+          )}
         </Card>
       ) : null}
       <View style={styles.tabs}>
