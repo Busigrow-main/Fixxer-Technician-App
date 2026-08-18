@@ -356,7 +356,11 @@ export default function JobSheetScreen() {
         }
       } catch (err) {
         dirtyRef.current = true;
-        if (err instanceof ApiError && err.status === 409) {
+        if (err instanceof ApiError && err.status === 403) {
+          setSaveStatus('error');
+          setError('Job sheet is locked — edits are no longer accepted.');
+          dirtyRef.current = false;
+        } else if (err instanceof ApiError && err.status === 409) {
           const body = err.body as { sheet?: JobSheet; message?: unknown };
           const nested =
             body?.message && typeof body.message === 'object'
@@ -375,7 +379,7 @@ export default function JobSheetScreen() {
           setError(
             err instanceof ApiError
               ? err.message
-              : 'Autosave failed — draft kept on device.',
+              : 'Autosave failed — will retry shortly.',
           );
         }
       } finally {
@@ -707,7 +711,7 @@ export default function JobSheetScreen() {
       </View>
       {usingLocalDraft ? (
         <Text style={styles.error}>
-          Offline draft only — tap Save now so admin can see your entries.
+          Unsaved changes — will sync automatically when connection resumes.
         </Text>
       ) : null}
       <Text style={styles.lead}>
