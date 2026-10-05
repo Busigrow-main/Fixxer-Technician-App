@@ -31,9 +31,11 @@ export default function PaymentScreen() {
 
   const job = state.data;
   const invoice = job?.invoiceData;
-  const labour = invoice?.labourCharge ?? 0;
-  const parts = invoice?.partsCharge ?? 0;
-  const total = invoice?.totalAmount ?? labour + parts;
+  const labour = invoice?.serviceTotal ?? invoice?.labourCharge ?? 0;
+  const parts = invoice?.partsTotal ?? invoice?.partsCharge ?? 0;
+  const extras = invoice?.additionalCharges ?? [];
+  const extrasTotal = extras.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+  const total = invoice?.totalAmount ?? labour + parts + extrasTotal;
 
   async function confirm() {
     if (busy) return;
@@ -72,9 +74,39 @@ export default function PaymentScreen() {
       <Card style={styles.summary}>
         <Row label="Labour" value={inr(labour)} />
         <Row label="Parts & Materials" value={inr(parts)} />
+        {extras.map((c, i) => (
+          <Row key={`${c.label}-${i}`} label={c.label || 'Additional charge'} value={inr(c.amount || 0)} />
+        ))}
         <View style={styles.divider} />
-        <Row label="Total Due" value={inr(total)} strong />
+        <Row label="Collect from customer" value={inr(total)} strong />
       </Card>
+
+      {job?.technicianSettlement ? (
+        <>
+          <SectionHeader title="Your earnings" icon="indianrupeesign.circle.fill" iconFallback="₹" />
+          <Card style={styles.summary}>
+            <Row label="Service charges (100%)" value={inr(job.technicianSettlement.labour)} />
+            {job.technicianSettlement.inventoryPartsTotal > 0 ? (
+              <Row
+                label={`Inventory parts commission (${Math.round(job.technicianSettlement.inventoryCommissionRate * 100)}%)`}
+                value={inr(job.technicianSettlement.inventoryCommission)}
+              />
+            ) : null}
+            {job.technicianSettlement.selfPartsTotal > 0 ? (
+              <Row label="Self-sourced parts" value={inr(job.technicianSettlement.selfPartsTotal)} />
+            ) : null}
+            {job.technicianSettlement.selfPartFee > 0 ? (
+              <Row
+                label={`Outside-parts fee (₹100 × ${job.technicianSettlement.selfPartCount})`}
+                value={`−${inr(job.technicianSettlement.selfPartFee)}`}
+              />
+            ) : null}
+            <View style={styles.divider} />
+            <Row label="You keep" value={inr(job.technicianSettlement.technicianNet)} strong />
+            <Row label="Due to Fixxer" value={inr(job.technicianSettlement.fixxerNet)} />
+          </Card>
+        </>
+      ) : null}
 
       <SectionHeader title="Payment Method" icon="creditcard.fill" iconFallback="💳" />
       <View style={styles.methods}>

@@ -137,6 +137,7 @@ export interface AddPartPayload {
   serialNumber?: string;
   installedAt?: string;
   warrantyMonths?: number;
+  replacedUsageId?: string;
 }
 
 /** POST /v1/jobs/:id/visits/:visitId/parts */

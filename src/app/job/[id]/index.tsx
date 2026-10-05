@@ -89,6 +89,9 @@ export default function JobDetailsScreen() {
           label={openClaim ? 'Open' : undefined}
         />
         {job.isAmc ? <StatusChip tone="warning" label="AMC" /> : null}
+        {job.isWarrantyClaim || job.serviceType === 'WARRANTY_CHECK' ? (
+          <StatusChip tone="warning" label="Warranty claim" />
+        ) : null}
       </View>
       <Text style={styles.title}>{serviceName(job)}</Text>
       {job.problem || job.description ? (
@@ -111,6 +114,27 @@ export default function JobDetailsScreen() {
         ) : null}
       </Card>
 
+      {job.isWarrantyClaim || job.serviceType === 'WARRANTY_CHECK' || (job.originalParts?.length ?? 0) > 0 ? (
+        <>
+          <SectionHeader title="Previously installed parts" icon="shield.fill" iconFallback="🛡️" />
+          <Card style={styles.infoCard}>
+            {(job.originalParts?.length ?? 0) > 0 ? (
+              job.originalParts!.map((p) => (
+                <View key={p.usageId} style={styles.partBlock}>
+                  <Text style={styles.partName}>{p.partName}</Text>
+                  <Text style={styles.partMeta}>
+                    {p.serialNumber ? `Serial ${p.serialNumber}` : 'No serial on file'}
+                    {p.covered ? ' · under warranty' : p.warrantyStatus ? ` · ${p.warrantyStatus}` : ''}
+                  </Text>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.partMeta}>No spare parts recorded on the original job.</Text>
+            )}
+          </Card>
+        </>
+      ) : null}
+
       <SectionHeader title="Job Info" icon="wrench.and.screwdriver.fill" iconFallback="🔧" />
       <Card style={styles.infoCard}>
         <InfoRow label="Job ID" value={`#${String(job._id).slice(-6).toUpperCase()}`} />
@@ -125,9 +149,24 @@ export default function JobDetailsScreen() {
         <>
           <SectionHeader title="Invoice" icon="doc.text.fill" iconFallback="🧾" />
           <Card style={styles.infoCard}>
-            <InfoRow label="Labour" value={inr(job.invoiceData.labourCharge)} />
-            <InfoRow label="Parts" value={inr(job.invoiceData.partsCharge)} />
-            <InfoRow label="Total" value={inr(job.invoiceData.totalAmount)} strong />
+            <InfoRow
+              label="Labour"
+              value={inr(job.invoiceData.serviceTotal ?? job.invoiceData.labourCharge)}
+            />
+            <InfoRow
+              label="Parts"
+              value={inr(job.invoiceData.partsTotal ?? job.invoiceData.partsCharge)}
+            />
+            {(job.invoiceData.additionalCharges || []).map((c, i) => (
+              <InfoRow key={`${c.label}-${i}`} label={c.label || 'Additional'} value={inr(c.amount || 0)} />
+            ))}
+            <InfoRow label="Customer total" value={inr(job.invoiceData.totalAmount)} strong />
+            {job.technicianSettlement ? (
+              <>
+                <InfoRow label="Your share" value={inr(job.technicianSettlement.technicianNet)} />
+                <InfoRow label="Due to Fixxer" value={inr(job.technicianSettlement.fixxerNet)} />
+              </>
+            ) : null}
           </Card>
         </>
       ) : null}
@@ -277,6 +316,22 @@ const styles = StyleSheet.create({
     color: Fixxer.color.text,
   },
   infoStrong: { fontSize: 16, color: Fixxer.color.brand },
+  partBlock: {
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: Fixxer.color.border,
+  },
+  partName: {
+    fontFamily: FixxerFonts.body.bold,
+    fontSize: 15,
+    color: Fixxer.color.text,
+  },
+  partMeta: {
+    fontFamily: FixxerFonts.body.regular,
+    fontSize: 13,
+    color: Fixxer.color.textMuted,
+    marginTop: 2,
+  },
   error: {
     fontFamily: FixxerFonts.body.semibold,
     color: Fixxer.color.danger,
